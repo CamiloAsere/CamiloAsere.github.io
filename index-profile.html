@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camilo Martínez — Ingeniero Informático · signal-core · Montevideo</title>
+<meta name="description" content="Portfolio de Camilo Alejandro Martínez Pujol. Ingeniero Informático (Universidad de Matanzas, julio 2026). Radicado en Montevideo, Uruguay. Autor de signal-core: motor de estado reactivo backend-first con 23 capabilities y workflows compensables.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070A11'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23C8F542' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%2338E1FF'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
+<style>
+:root{
+--ink:#070A11;--ink2:#0A0F1A;--surf:#101725;--surf2:#151E30;--over:#1B2438;
+--line:rgba(150,190,255,.11);--line2:rgba(150,190,255,.22);
+--txt:#EAF0FA;--mut:#94A3BE;--dim:#5D6B85;--warm:#F0E4CE;
+--lime:#C8F542;--cyan:#38E1FF;--mag:#FF3D9A;--vio:#8B7CFF;--amb:#FFB020;--red:#FF4D5E;--grn:#3DDC97;--blu:#4D7CFF;
+--acc:var(--lime);--auraA:#C8F542;--auraB:#8B7CFF;
+--fd:'Unbounded',sans-serif;--fb:'Sora',sans-serif;--fm:'JetBrains Mono',monospace;--nav:70px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);font-family:var(--fb);font-size:16px;line-height:1.65;overflow-x:hidden}
+::selection{background:var(--lime);color:#070A11}
+*{scrollbar-width:thin;scrollbar-color:#2A3550 var(--ink2)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--ink2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2E3A57,#222C44);border:2px solid var(--ink2);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--acc),#2E3A57)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+section{scroll-margin-top:calc(var(--nav) + 18px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,46px)}
+.mono{font-family:var(--fm)}
+/* fondo */
+#aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#aura i{position:absolute;display:block;border-radius:50%;filter:blur(60px);opacity:.17;background:radial-gradient(circle at 50% 50%,currentColor 0%,transparent 68%);transition:color 1.4s ease}
+#aura i:nth-child(1){width:60vw;height:60vw;top:-14vw;left:-10vw;color:var(--auraA);animation:drift1 26s ease-in-out infinite alternate}
+#aura i:nth-child(2){width:52vw;height:52vw;top:22vh;right:-14vw;color:var(--auraB);animation:drift2 32s ease-in-out infinite alternate}
+#aura i:nth-child(3){width:44vw;height:44vw;bottom:-16vw;left:26vw;color:var(--auraA);opacity:.1;animation:drift1 38s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate3d(7vw,6vh,0) scale(1.14)}}
+@keyframes drift2{to{transform:translate3d(-8vw,-7vh,0) scale(1.1)}}
+.grain{position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#glow{position:fixed;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(200,245,66,.07),rgba(56,225,255,.05) 45%,transparent 70%);mix-blend-mode:screen;will-change:transform}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:1500;background:linear-gradient(90deg,var(--lime),var(--cyan),var(--mag))}
+main,footer,header{position:relative;z-index:2}
+/* nav */
+#nav{position:fixed;top:0;left:0;right:0;height:var(--nav);display:flex;align-items:center;z-index:1000;background:rgba(7,10,17,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.35s}
+#nav.on{background:rgba(7,10,17,.9);border-bottom-color:var(--line)}
+.navin{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,46px);display:flex;align-items:center;gap:18px;justify-content:space-between}
+.logo{font-family:var(--fm);font-size:15px;white-space:nowrap}
+.logo b{color:var(--lime)}
+.logo .cur{display:inline-block;width:8px;height:14px;background:var(--cyan);vertical-align:-2px;animation:blink 1.1s steps(2) infinite}
+.nlinks{display:flex;gap:22px}
+.nlinks a{font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);position:relative;padding:6px 0;transition:color .25s}
+.nlinks a i{font-style:normal;color:var(--acc);font-size:10px;margin-right:4px}
+.nlinks a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--acc);transition:width .3s}
+.nlinks a:hover,.nlinks a.act{color:var(--txt)}
+.nlinks a:hover::after,.nlinks a.act::after{width:100%}
+.navright{display:flex;align-items:center;gap:10px}
+#snd{display:flex;align-items:center;gap:7px;background:none;border:1px solid var(--line2);border-radius:7px;padding:8px 11px;cursor:pointer;font-family:var(--fm);font-size:10px;letter-spacing:.12em;color:var(--mut);transition:.25s}
+#snd:hover{border-color:var(--cyan);color:var(--cyan)}
+#snd .bars{display:flex;align-items:flex-end;gap:2px;height:12px}
+#snd .bars b{width:2px;background:var(--grn);height:4px;animation:eq .9s ease-in-out infinite alternate}
+#snd .bars b:nth-child(2){height:11px;animation-delay:.15s}
+#snd .bars b:nth-child(3){height:7px;animation-delay:.3s}
+#snd.off .bars b{background:var(--dim);animation:none;height:3px}
+@keyframes eq{to{height:12px}}
+.ncta{font-family:var(--fm);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#070A11;background:var(--lime);padding:10px 16px;border-radius:7px;transition:.25s}
+.ncta:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(200,245,66,.28)}
+#burger{display:none;background:none;border:1px solid var(--line2);border-radius:7px;width:40px;height:40px;position:relative;cursor:pointer;z-index:1101}
+#burger span{position:absolute;left:9px;right:9px;height:2px;background:var(--lime);transition:.35s}
+#burger span:nth-child(1){top:14px}#burger span:nth-child(2){top:24px}
+body.mo #burger span:nth-child(1){top:19px;transform:rotate(45deg)}
+body.mo #burger span:nth-child(2){top:19px;transform:rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:1100;background:rgba(7,10,17,.98);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 8vw;clip-path:inset(0 0 100% 0);transition:clip-path .5s cubic-bezier(.77,0,.18,1)}
+body.mo #menu{clip-path:inset(0 0 0 0)}
+#menu a{font-family:var(--fd);font-weight:800;font-size:clamp(24px,6.6vw,40px);text-transform:uppercase;opacity:0;transform:translateY(20px);transition:.4s}
+#menu a i{font-style:normal;font-family:var(--fm);font-size:12px;color:var(--lime);margin-right:12px}
+body.mo #menu a{opacity:1;transform:none}
+body.mo #menu a:nth-child(2){transition-delay:.06s}body.mo #menu a:nth-child(3){transition-delay:.12s}
+body.mo #menu a:nth-child(4){transition-delay:.18s}body.mo #menu a:nth-child(5){transition-delay:.24s}
+body.mo #menu a:nth-child(6){transition-delay:.3s}
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:14px 22px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s,color .25s,background .25s}
+.btn.s{background:var(--lime);color:#070A11}
+.btn.s:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(200,245,66,.26)}
+.btn.g{border-color:var(--line2);background:rgba(255,255,255,.02)}
+.btn.g:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.mini{font-family:var(--fm);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:6px;padding:7px 11px;cursor:pointer;color:var(--mut);transition:.22s}
+.mini:hover{color:var(--acc);border-color:var(--acc)}
+.mini.ok{background:var(--grn);border-color:var(--grn);color:#070A11}
+.mini:disabled{opacity:.35;cursor:not-allowed}
+/* secciones */
+.sec{padding:clamp(74px,9vw,120px) 0;position:relative}
+.shead{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(32px,5vw,58px)}
+.shead .ix{font-family:var(--fm);font-size:12px;color:var(--acc)}
+.shead h2{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:clamp(25px,4.2vw,50px);overflow:hidden;line-height:1.1}
+.shead h2 span{display:inline-block;transform:translateY(115%);transition:transform .9s cubic-bezier(.19,1,.22,1)}
+.shead.in h2 span{transform:none}
+.shead .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--acc),transparent);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.19,1,.22,1) .12s}
+.shead.in .ln{transform:scaleX(1)}
+[data-rv]{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s cubic-bezier(.19,1,.22,1);transition-delay:var(--d,0s)}
+[data-rv].in{opacity:1;transform:none}
+.lead{color:var(--mut);font-size:15.5px;max-width:640px}
+.tag{font-family:var(--fm);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:4px 11px;color:var(--mut)}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav) + 46px) 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:70px 70px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 92% 72% at 50% 8%,#000 22%,transparent 76%);mask-image:radial-gradient(ellipse 92% 72% at 50% 8%,#000 22%,transparent 76%)}
+.hgrid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,4.4vw,64px);align-items:center;width:100%}
+.kick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--fm);font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:22px}
+.kick .dot{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 12px var(--grn);animation:pulse 2s infinite}
+.kick .sep{color:var(--dim)}.kick .clk{color:var(--cyan)}
+h1{font-family:var(--fd);font-weight:800;text-transform:uppercase;line-height:.96;font-size:clamp(40px,8vw,102px);letter-spacing:-.015em}
+h1 .l2{color:transparent;-webkit-text-stroke:1.5px var(--lime)}
+.role{margin-top:20px;font-size:clamp(15px,1.6vw,19px);font-weight:600}
+.role em{font-style:normal;color:var(--lime)}
+.grad{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--fm);font-size:11.5px;letter-spacing:.1em;color:var(--amb);border:1px solid rgba(255,176,32,.4);background:rgba(255,176,32,.09);border-radius:999px;padding:6px 14px}
+.grad.mv{color:var(--cyan);border-color:rgba(56,225,255,.42);background:rgba(56,225,255,.09);margin-left:8px}
+.hdesc{margin-top:16px;max-width:530px;color:var(--mut);font-size:15px}
+.hcta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.hstats{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hstats div{border:1px solid var(--line);border-radius:9px;padding:9px 14px;background:rgba(16,23,37,.6)}
+.hstats b{font-family:var(--fd);font-weight:800;font-size:17px;color:var(--cyan);display:block;line-height:1.2}
+.hstats span{font-family:var(--fm);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.term{background:rgba(10,15,26,.92);border:1px solid var(--line2);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:floaty 7s ease-in-out infinite alternate}
+.thead{display:flex;align-items:center;gap:7px;padding:12px 15px;border-bottom:1px solid var(--line);background:#0B0F1A}
+.thead .d{width:10px;height:10px;border-radius:50%}
+.d.r{background:#FF5F56}.d.y{background:#FFBD2E}.d.g{background:#27C93F}
+.thead p{margin-left:9px;font-family:var(--fm);font-size:11.5px;color:var(--dim)}
+.tbody{padding:18px;font-family:var(--fm);font-size:13px;line-height:1.85;min-height:290px}
+.tl-c{color:var(--txt)}.tl-c::before{content:"$ ";color:var(--lime);font-weight:700}
+.tl-o{color:var(--mut)}.tl-k{color:var(--grn)}.tl-w{color:var(--amb)}
+.tcur{display:inline-block;width:8px;height:14px;background:var(--lime);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes floaty{to{transform:translateY(-12px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(61,220,151,.5)}50%{box-shadow:0 0 0 7px rgba(61,220,151,0)}}
+/* ticker */
+.tick{border-block:1px solid var(--line);background:rgba(10,15,26,.7);overflow:hidden}
+.ttrack{display:flex;width:max-content;animation:tk 34s linear infinite}
+.tick:hover .ttrack{animation-play-state:paused}
+.tgrp{display:flex;align-items:center;padding:14px 0}
+.tgrp span{font-family:var(--fm);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding:0 20px;white-space:nowrap}
+.tgrp i{color:var(--mag);font-style:normal;font-size:9px}
+@keyframes tk{to{transform:translateX(-50%)}}
+/* sobre */
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,4.6vw,66px);align-items:start}
+.stick{position:sticky;top:calc(var(--nav) + 28px)}
+.acard{position:relative;max-width:340px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--surf)}
+.acard::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(56,225,255,.07),transparent 34%,rgba(7,10,17,.5))}
+.geo{position:absolute;z-index:3;top:12px;left:12px;font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);background:rgba(7,10,17,.72);border:1px solid rgba(200,245,66,.4);border-radius:999px;padding:5px 11px;backdrop-filter:blur(6px)}
+.acard img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform 1.1s cubic-bezier(.19,1,.22,1)}
+.acard:hover img{transform:scale(1.05)}
+.acap{display:flex;justify-content:space-between;padding:11px 15px;font-family:var(--fm);font-size:10.5px;color:var(--dim);border-top:1px solid var(--line)}
+.acap b{color:var(--lime);font-weight:500}
+.facts{max-width:340px;margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(16,23,37,.55)}
+.fact{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-family:var(--fm);font-size:12px;border-bottom:1px solid var(--line)}
+.fact:last-child{border:0}
+.fact .k{color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.fact .v{text-align:right}
+.fact .v.a{color:var(--grn)}
+.about p{color:var(--mut);margin-bottom:16px;font-size:15.5px}
+.about p strong{color:var(--txt)}
+.about .hl{color:var(--cyan)}
+.prins{margin-top:28px;border-top:1px solid var(--line2)}
+.prin{display:grid;grid-template-columns:52px 190px 1fr;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line);align-items:baseline;transition:.3s}
+.prin:hover{background:rgba(200,245,66,.06);padding-left:12px}
+.prin i{font-style:normal;font-family:var(--fm);font-size:11px;color:var(--lime)}
+.prin b{font-family:var(--fd);font-weight:500;font-size:13.5px}
+.prin span{color:var(--mut);font-size:13px}
+.stats{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.stat{border:1px solid var(--line2);border-radius:10px;padding:13px 18px;background:var(--surf);transition:.3s}
+.stat:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.stat b{display:block;font-family:var(--fd);font-weight:800;font-size:22px;color:var(--cyan)}
+.stat span{font-family:var(--fm);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+/* signal */
+#signal{--acc:var(--cyan)}
+.sintro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center;margin-bottom:56px}
+.sintro h3{font-family:var(--fd);font-weight:500;font-size:clamp(19px,2.3vw,27px);line-height:1.3;margin-bottom:16px}
+.sintro h3 b{color:var(--cyan);font-weight:500}
+.pkg{display:inline-flex;align-items:center;gap:10px;font-family:var(--fm);font-size:12.5px;background:var(--ink2);border:1px solid var(--line2);border-radius:8px;padding:9px 14px;margin-bottom:18px;color:var(--lime)}
+.diagram{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#0B1120,#0A0F1A 60%,#121A2C)}
+.flow{stroke-dasharray:6 8;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.bf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:56px}
+.bfc{border:1px solid var(--line);border-radius:13px;padding:22px;background:var(--surf);position:relative;overflow:hidden;transition:.35s}
+.bfc::before{content:"";position:absolute;inset:0 auto auto 0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .5s;background:linear-gradient(90deg,var(--cyan),transparent)}
+.bfc:hover{transform:translateY(-5px);border-color:var(--line2)}
+.bfc:hover::before{transform:scaleX(1)}
+.bfc b{font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:9px}
+.bfc p{color:var(--mut);font-size:13.5px}
+.subhead{font-family:var(--fm);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.subhead::after{content:"";flex:1;height:1px;background:var(--line)}
+.block{margin-bottom:56px}
+/* kits */
+.kitwrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font-family:var(--fm);font-size:11.5px;padding:9px 15px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.02);cursor:pointer;color:var(--mut);transition:.25s}
+.tabs button:hover{color:var(--txt);border-color:var(--cyan)}
+.tabs button.on{background:var(--cyan);border-color:var(--cyan);color:#070A11;font-weight:700}
+.codebox{border:1px solid var(--line2);border-radius:12px;background:#080C15;overflow:hidden}
+.codebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-bottom:1px solid var(--line);background:#0B111C;font-family:var(--fm);font-size:10.5px;color:var(--dim);letter-spacing:.1em}
+pre{margin:0;padding:16px;overflow:auto;max-height:430px;font-family:var(--fm);font-size:12.2px;line-height:1.75;tab-size:2}
+.k{color:var(--mag)}.s{color:var(--lime)}.c{color:var(--dim);font-style:italic}.n{color:var(--amb)}.t{color:var(--cyan)}.f{color:var(--vio)}
+.traits{width:100%;border-collapse:collapse;font-family:var(--fm);font-size:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.traits th,.traits td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line)}
+.traits th{background:var(--surf2);color:var(--cyan);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:500}
+.traits td:first-child{color:var(--dim)}
+.traits tr:last-child td{border-bottom:0}
+.traits tr:hover td{background:rgba(56,225,255,.05)}
+/* capabilities */
+.ctools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.inp{background:var(--ink2);border:1px solid var(--line2);border-radius:8px;padding:9px 13px;font-family:var(--fm);font-size:12px;color:var(--txt);transition:.25s}
+.inp:focus{border-color:var(--cyan);outline:none}
+select.inp{cursor:pointer}
+.fchip{font-family:var(--fm);font-size:11px;padding:8px 13px;border-radius:999px;border:1px solid var(--line2);background:none;cursor:pointer;color:var(--mut);transition:.22s}
+.fchip:hover{color:var(--txt)}
+.fchip.on{color:#070A11;font-weight:700}
+.sw{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11.5px;color:var(--mut);cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw .track{width:38px;height:21px;border-radius:999px;background:#1E2740;border:1px solid var(--line2);position:relative;transition:.25s;flex:none}
+.sw .track::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--dim);transition:.25s}
+.sw input:checked + .track{background:rgba(200,245,66,.22);border-color:var(--lime)}
+.sw input:checked + .track::after{left:19px;background:var(--lime);box-shadow:0 0 10px rgba(200,245,66,.6)}
+.sw input:focus-visible + .track{outline:2px solid var(--cyan);outline-offset:2px}
+.sw.dis{opacity:.4;cursor:not-allowed}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:11px}
+.cap{border:1px solid var(--line);border-left:3px solid var(--tc,var(--cyan));border-radius:10px;padding:14px;background:var(--surf);cursor:pointer;text-align:left;transition:.25s;position:relative}
+.cap:hover{transform:translateY(-3px);background:var(--surf2);border-color:var(--line2);border-left-color:var(--tc)}
+.cap.sel{background:var(--over);border-color:var(--tc)}
+.cap b{font-family:var(--fm);font-size:12.5px;display:block;color:var(--txt)}
+.cap .cd{display:block;font-size:11.8px;color:var(--mut);margin-top:5px;line-height:1.5}
+.cap .bdg{position:absolute;top:11px;right:11px;font-family:var(--fm);font-size:8.5px;letter-spacing:.1em;padding:2px 6px;border-radius:4px}
+.bdg.kit{background:rgba(200,245,66,.16);color:var(--lime);border:1px solid rgba(200,245,66,.35)}
+.bdg.raw{background:rgba(255,61,154,.14);color:var(--mag);border:1px solid rgba(255,61,154,.35)}
+.cdetail{margin-top:14px;border:1px solid var(--line2);border-radius:12px;background:var(--ink2);padding:16px;display:none}
+.cdetail.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.cdetail h4{font-family:var(--fd);font-weight:500;font-size:16px;margin-bottom:6px}
+.cdetail .api{font-family:var(--fm);font-size:12px;color:var(--lime);background:#080C15;border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin:10px 0;overflow:auto}
+.cdetail p{color:var(--mut);font-size:13.5px}
+/* tier chart */
+.tiers{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:150px 1fr 46px;gap:12px;align-items:center;font-family:var(--fm);font-size:11.5px}
+.bar .bt{height:22px;border-radius:5px;position:relative;overflow:hidden;background:#141C2E}
+.bar .bf2{position:absolute;inset:0 auto 0 0;width:0;border-radius:5px;transition:width 1.1s cubic-bezier(.19,1,.22,1);background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 5px,transparent 5px 10px)}
+.bar b{text-align:right;color:var(--txt)}
+.bar span{color:var(--mut)}
+.tnote{border:1px dashed var(--line2);border-radius:12px;padding:18px;font-family:var(--fm);font-size:12px;color:var(--mut);background:rgba(16,23,37,.5)}
+.tnote b{color:var(--lime);font-weight:500}
+/* caso */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.ctable{width:100%;border-collapse:collapse;font-size:13px}
+.ctable th,.ctable td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left}
+.ctable th{font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.ctable td:first-child{font-family:var(--fm);font-size:12px;color:var(--cyan)}
+.ctable td:nth-child(2){font-family:var(--fm);font-size:11px;color:var(--vio)}
+.ctable tr:hover td{background:rgba(139,124,255,.06)}
+/* workflow */
+.wf{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.panel{border:1px solid var(--line2);border-radius:13px;background:var(--surf);padding:18px}
+.panel h4{font-family:var(--fm);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.ctrl{margin-bottom:15px}
+.ctrl label{display:block;font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.ctrl .inp,.ctrl select{width:100%}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--cyan),var(--vio));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--txt);border:3px solid var(--ink);box-shadow:0 0 0 1px var(--cyan),0 0 12px rgba(56,225,255,.6);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--txt);border:3px solid var(--ink);box-shadow:0 0 0 1px var(--cyan);cursor:pointer}
+input[type=range]:disabled{opacity:.4;cursor:not-allowed}
+.wfsteps{display:flex;flex-direction:column;gap:9px}
+.step{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--ink2);transition:.35s}
+.step .num{font-family:var(--fm);font-size:11px;color:var(--dim)}
+.step .nm{font-family:var(--fm);font-size:12.5px}
+.step .st{font-family:var(--fm);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--dim)}
+.step.aplicado{border-color:rgba(61,220,151,.5);background:rgba(61,220,151,.07)}
+.step.aplicado .st{color:var(--grn);border-color:rgba(61,220,151,.5)}
+.step.ejecutando{border-color:var(--cyan);background:rgba(56,225,255,.09);transform:translateX(6px)}
+.step.ejecutando .st{color:var(--cyan);border-color:var(--cyan)}
+.step.fallido{border-color:var(--red);background:rgba(255,77,94,.1);animation:shake .4s}
+.step.fallido .st{color:var(--red);border-color:var(--red)}
+.step.muerto{border-color:var(--amb);background:rgba(255,176,32,.1)}
+.step.muerto .st{color:var(--amb);border-color:var(--amb)}
+.step.compensado{border-color:rgba(139,124,255,.5);background:rgba(139,124,255,.08);opacity:.85}
+.step.compensado .st{color:var(--vio);border-color:rgba(139,124,255,.5)}
+.step.compensando{border-color:var(--vio);transform:translateX(-6px)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.wfbanner{margin-top:14px;border-radius:10px;padding:13px 16px;font-family:var(--fm);font-size:12px;border:1px solid var(--line2);color:var(--mut);background:var(--ink2)}
+.wfbanner.ok{border-color:rgba(61,220,151,.5);color:var(--grn);background:rgba(61,220,151,.08)}
+.wfbanner.bad{border-color:rgba(255,77,94,.5);color:var(--red);background:rgba(255,77,94,.08)}
+.wfbanner.warn{border-color:rgba(255,176,32,.5);color:var(--amb);background:rgba(255,176,32,.08)}
+.log{margin-top:14px;background:#080C15;border:1px solid var(--line);border-radius:10px;padding:12px;height:168px;overflow:auto;font-family:var(--fm);font-size:11.5px;line-height:1.85}
+.log div{color:var(--mut);white-space:pre-wrap}
+.log .ok{color:var(--grn)}.log .bad{color:var(--red)}.log .warn{color:var(--amb)}.log .vio{color:var(--vio)}.log .cy{color:var(--cyan)}
+/* lab */
+#lab{--acc:var(--vio)}
+.lab{display:grid;grid-template-columns:296px 1fr;gap:18px;align-items:start}
+.rail{position:sticky;top:calc(var(--nav) + 20px);border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,var(--surf),#0D1424);padding:18px;max-height:calc(100vh - var(--nav) - 40px);overflow:auto}
+.rail h4{font-family:var(--fm);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--vio);margin-bottom:14px;display:flex;justify-content:space-between}
+.rail .grp{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.rail .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.swlist{display:flex;flex-direction:column;gap:11px}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:32px;height:32px;border-radius:7px;border:1px solid var(--line2);background:rgba(255,255,255,.03);cursor:pointer;color:var(--lime);font-family:var(--fm);font-size:15px;line-height:1;transition:.2s}
+.stepper button:hover{border-color:var(--lime);background:rgba(200,245,66,.12)}
+.stepper input{width:56px;text-align:center}
+.railbtns{display:flex;flex-wrap:wrap;gap:7px}
+.labmain{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.labmain .full{grid-column:1/-1}
+.types{border:1px solid var(--line2);border-radius:12px;background:var(--surf);padding:15px;max-height:430px;overflow:auto}
+.types h4{font-family:var(--fm);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--vio);margin-bottom:12px}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font-family:var(--fm);font-size:11.5px;padding:8px 10px;border-radius:7px;border:1px solid transparent;background:none;cursor:pointer;color:var(--txt);transition:.2s;margin-bottom:3px}
+.mrow:hover{background:rgba(56,225,255,.08);border-color:var(--line2)}
+.mrow .cap2{font-size:9px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.mrow.off{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(255,77,94,.6)}
+.mrow.off .cap2{color:var(--red);text-decoration:none}
+.cerr{margin-top:10px;border:1px solid rgba(255,77,94,.45);background:rgba(255,77,94,.09);border-radius:9px;padding:11px;font-family:var(--fm);font-size:11px;color:#FFC3C9;display:none}
+.cerr.on{display:block;animation:fade .3s}
+.cerr b{color:var(--red);display:block;margin-bottom:4px}
+.rt{border:1px solid var(--line2);border-radius:12px;background:var(--surf);padding:16px}
+.rtgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+.cart{width:100%;border-collapse:collapse;font-family:var(--fm);font-size:12px}
+.cart th{text-align:left;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:6px 8px;border-bottom:1px solid var(--line)}
+.cart td{padding:8px;border-bottom:1px solid var(--line)}
+.cart tr:last-child td{border-bottom:0}
+.cart .x{background:none;border:1px solid var(--line2);border-radius:5px;color:var(--red);cursor:pointer;width:24px;height:24px;line-height:1;transition:.2s}
+.cart .x:hover{background:rgba(255,77,94,.15);border-color:var(--red)}
+.cart .empty{color:var(--dim);text-align:center;padding:18px}
+.deriv{display:flex;flex-direction:column;gap:10px}
+.dbox{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--ink2)}
+.dbox span{font-family:var(--fm);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:block}
+.dbox b{font-family:var(--fd);font-weight:800;font-size:24px;color:var(--lime);display:block;line-height:1.25}
+.dbox .ty{font-family:var(--fm);font-size:10px;color:var(--cyan)}
+.dbox.env b{font-size:16px;color:var(--dim)}
+.dbox.env.yes{border-color:rgba(61,220,151,.5);background:rgba(61,220,151,.08)}
+.dbox.env.yes b{color:var(--grn)}
+.counters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cnt{font-family:var(--fm);font-size:10.5px;border:1px solid var(--line);border-radius:7px;padding:6px 10px;color:var(--mut)}
+.cnt b{color:var(--txt)}
+.acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.note{font-family:var(--fm);font-size:11px;color:var(--dim);margin-top:12px;border-left:2px solid var(--vio);padding-left:10px}
+/* proyectos */
+#proyectos{--acc:var(--mag)}
+.pstack{display:flex;flex-direction:column;gap:40px}
+.pcard{position:sticky;top:calc(var(--nav) + 22px + (var(--i) * 24px));display:grid;grid-template-columns:1.04fr .96fr;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:linear-gradient(150deg,var(--surf),#0C1220);min-height:420px;box-shadow:0 -14px 44px rgba(0,0,0,.5);will-change:transform}
+.pbody{padding:clamp(22px,3vw,42px);display:flex;flex-direction:column;gap:14px;position:relative}
+.pnum{position:absolute;top:18px;right:22px;font-family:var(--fd);font-weight:800;font-size:clamp(46px,5.4vw,84px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,61,154,.45)}
+.pbadge{align-self:flex-start;font-family:var(--fm);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--mag);border:1px solid rgba(255,61,154,.4);background:rgba(255,61,154,.1);border-radius:999px;padding:5px 12px}
+.pcard h3{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:clamp(20px,2.5vw,32px)}
+.psub{font-family:var(--fm);font-size:12px;color:var(--cyan);margin-top:-8px}
+.pdesc{color:var(--mut);font-size:14px;max-width:520px}
+.pfacts{display:flex;flex-wrap:wrap;gap:7px}
+.pfacts span{font-family:var(--fm);font-size:10.5px;color:var(--amb);border:1px solid rgba(255,176,32,.32);background:rgba(255,176,32,.07);border-radius:6px;padding:4px 9px}
+.ptags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.ptag{font-family:var(--fm);font-size:10.5px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:4px 9px;transition:.22s}
+.ptag:hover{color:var(--lime);border-color:var(--lime)}
+.plinks{display:flex;gap:16px;flex-wrap:wrap}
+.plink{font-family:var(--fm);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--lime);display:inline-flex;gap:7px;align-items:center}
+.plink i{font-style:normal;transition:transform .3s}
+.plink:hover i{transform:translateX(5px)}
+.pmedia{position:relative;border-left:1px solid var(--line2);overflow:hidden;min-height:260px;background:linear-gradient(150deg,#0D1424,#131B2E)}
+.pmedia img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.pcard:hover .pmedia img{transform:scale(1.05)}
+.pmedia svg{width:100%;height:100%}
+.pmedia figcaption{position:absolute;left:0;bottom:0;background:rgba(7,10,17,.86);font-family:var(--fm);font-size:10.5px;color:var(--cyan);padding:7px 13px;border-top:1px solid var(--line2);border-right:1px solid var(--line2);border-radius:0 8px 0 0}
+.imgfb{display:none;position:absolute;inset:0;place-items:center;font-family:var(--fd);font-weight:800;font-size:40px;color:rgba(255,255,255,.14);background:repeating-linear-gradient(45deg,#0E1524 0 12px,#111A2C 12px 24px)}
+.pmedia.fb .imgfb{display:grid}
+.pmedia.fb img{display:none}
+/* trayectoria */
+#trayectoria{--acc:var(--amb)}
+.egrid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(30px,4.6vw,66px);align-items:start}
+.tline{position:relative;padding-left:32px}
+.tline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--amb),var(--vio),transparent)}
+.tli{position:relative;padding-bottom:34px}
+.tli:last-child{padding-bottom:0}
+.tli::before{content:"";position:absolute;left:-29px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--amb);box-shadow:0 0 0 4px rgba(255,176,32,.15)}
+.tli .dt{font-family:var(--fm);font-size:11.5px;color:var(--amb);letter-spacing:.13em}
+.tli h3{font-family:var(--fd);font-weight:500;font-size:18px;margin:7px 0 4px}
+.tli .sb{font-family:var(--fm);font-size:12px;color:var(--cyan);margin-bottom:8px}
+.tli p{color:var(--mut);font-size:14px;max-width:520px}
+.langs{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--surf)}
+.lang{padding:20px 22px;border-bottom:1px solid var(--line);transition:.3s}
+.lang:last-child{border:0}
+.lang:hover{background:rgba(255,176,32,.06)}
+.lang h4{font-family:var(--fd);font-weight:500;font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.lang .lb{font-family:var(--fm);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--amb);border:1px solid rgba(255,176,32,.4);border-radius:999px;padding:4px 10px}
+.lang p{color:var(--mut);font-size:13px;margin-top:6px}
+/* contacto */
+#contacto{--acc:var(--lime);border-top:1px solid var(--line)}
+.bigcta{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:clamp(32px,6.8vw,88px);line-height:1.03;margin-bottom:clamp(32px,5vw,56px)}
+.bigcta .out{color:transparent;-webkit-text-stroke:1.5px var(--lime)}
+.crows{border-top:1px solid var(--line2)}
+.crow{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;padding:21px 10px;border-bottom:1px solid var(--line2);transition:.3s}
+.crow:hover{background:rgba(200,245,66,.06);padding-left:20px}
+.crow .ck{font-family:var(--fm);font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--dim)}
+.crow .cv{font-family:var(--fm);font-size:clamp(13px,1.8vw,17px);overflow-wrap:anywhere}
+.crow .cv.a{color:var(--lime)}
+.crow .arr{font-family:var(--fm);color:var(--lime);transition:transform .3s}
+.crow:hover .arr{transform:translate(4px,-4px)}
+footer{border-top:1px solid var(--line);padding:30px 0;background:rgba(10,15,26,.8)}
+.foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;font-family:var(--fm);font-size:11.5px;color:var(--dim)}
+.foot b{color:var(--lime);font-weight:500}
+.foot a:hover{color:var(--cyan)}
+#toasts{position:fixed;right:18px;bottom:18px;z-index:1600;display:flex;flex-direction:column;gap:9px;align-items:flex-end;pointer-events:none}
+.toast{font-family:var(--fm);font-size:12px;background:rgba(16,23,37,.96);border:1px solid var(--line2);border-left:3px solid var(--lime);border-radius:9px;padding:11px 15px;color:var(--txt);box-shadow:0 14px 40px rgba(0,0,0,.5);animation:tin .35s cubic-bezier(.19,1,.22,1);max-width:330px}
+.toast.bad{border-left-color:var(--red)}.toast.warn{border-left-color:var(--amb)}.toast.vio{border-left-color:var(--vio)}.toast.cy{border-left-color:var(--cyan)}
+.toast.out{animation:tout .3s forwards}
+@keyframes tin{from{opacity:0;transform:translateX(30px)}}
+@keyframes tout{to{opacity:0;transform:translateX(30px)}}
+.scr{color:var(--cyan)}
+@media(max-width:1080px){
+.lab{grid-template-columns:1fr}.rail{position:static;max-height:none}
+.wf{grid-template-columns:1fr}.kitwrap,.sintro,.case,.tiers{grid-template-columns:1fr}
+.bf{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+.nlinks,.ncta{display:none}#burger{display:block}
+.hgrid,.split,.egrid,.labmain,.rtgrid{grid-template-columns:1fr}
+.stick{position:static}
+.pcard{grid-template-columns:1fr;position:static;min-height:0}
+.pmedia{order:-1;border-left:0;border-bottom:1px solid var(--line2);height:220px;min-height:0}
+.prin{grid-template-columns:44px 1fr}.prin span{grid-column:2}
+.crow{grid-template-columns:1fr auto}.crow .ck{grid-column:1/-1}
+.bar{grid-template-columns:110px 1fr 38px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+.pcard{position:static}#glow{display:none}
+}
+</style>
+</head>
+<body>
+<div id="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+
+<header id="nav">
+  <div class="navin">
+    <a class="logo" href="#inicio">camilo<b>.mtz</b><span class="cur"></span></a>
+    <nav class="nlinks" aria-label="Principal">
+      <a href="#sobre" data-n="sobre"><i>01</i>Sobre mí</a>
+      <a href="#signal" data-n="signal"><i>02</i>signal-core</a>
+      <a href="#lab" data-n="lab"><i>03</i>Lab</a>
+      <a href="#proyectos" data-n="proyectos"><i>04</i>Proyectos</a>
+      <a href="#trayectoria" data-n="trayectoria"><i>05</i>Trayectoria</a>
+    </nav>
+    <div class="navright">
+      <button id="snd" aria-pressed="true" title="Silenciar los sonidos del laboratorio"><span class="bars"><b></b><b></b><b></b></span><span id="sndTxt">SONIDO ON</span></button>
+      <a class="ncta" href="#contacto">Contacto</a>
+      <button id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div id="menu">
+  <a href="#sobre"><i>01</i>Sobre mí</a>
+  <a href="#signal"><i>02</i>signal-core</a>
+  <a href="#lab"><i>03</i>Lab</a>
+  <a href="#proyectos"><i>04</i>Proyectos</a>
+  <a href="#trayectoria"><i>05</i>Trayectoria</a>
+  <a href="#contacto"><i>06</i>Contacto</a>
+</div>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap hgrid">
+    <div>
+      <p class="kick"><span class="dot"></span> Disponible <span class="sep">//</span> Montevideo, UY <span class="sep">//</span> <span class="clk js-clk">--:--:--</span></p>
+      <h1><span data-sc>CAMILO</span><br><span class="l2" data-sc>MARTÍNEZ</span></h1>
+      <p class="role">Ingeniero Informático · Desarrollador <em>Full-Stack</em></p>
+      <p class="grad">◆ Graduado en julio de 2026 · Universidad de Matanzas</p>
+      <p class="grad mv">◆ Base actual: Montevideo, Uruguay</p>
+      <p class="hdesc">Diseño sistemas completos y escribo las herramientas que los sostienen. Autor de <strong>signal-core</strong>, un motor de estado reactivo backend-first con 23 capabilities, tipos condicionales y workflows compensables.</p>
+      <div class="hcta">
+        <a class="btn s mag" href="#lab">Abrir el laboratorio ↓</a>
+        <a class="btn g mag" href="https://github.com/CamiloAsere" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="hstats">
+        <div><b>23</b><span>capabilities</span></div>
+        <div><b>1025</b><span>tests · 104 archivos</span></div>
+        <div><b>5</b><span>tiers</span></div>
+        <div><b>3</b><span>vías de API</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="term">
+        <div class="thead"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p>camilo@montevideo: ~/signal-core</p></div>
+        <div class="tbody" id="term"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tick" aria-hidden="true"><div class="ttrack" id="ttrack"></div></div>
+
+<section class="sec" id="sobre">
+  <div class="wrap">
+    <div class="shead" data-rv><span class="ix">01/</span><h2><span data-sc>SOBRE MÍ</span></h2><div class="ln"></div></div>
+    <div class="split">
+      <div class="stick" data-rv>
+        <div class="acard">
+          <span class="geo">◎ MVD · Uruguay</span>
+          <img id="avatar" width="352" height="352" alt="Foto de Camilo Martínez, ingeniero informático radicado en Montevideo" src="data:image/webp;base64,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">
+          <div class="acap"><span>camilo-mvd.webp</span><b>● ing. informático</b></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><span class="k">Ubicación</span><span class="v">Montevideo, Uruguay</span></div>
+          <div class="fact"><span class="k">Título</span><span class="v">Ing. Informática · jul 2026</span></div>
+          <div class="fact"><span class="k">Formación</span><span class="v">U. de Matanzas, Cuba</span></div>
+          <div class="fact"><span class="k">Autor de</span><span class="v">signal-core (MIT)</span></div>
+          <div class="fact"><span class="k">Enfoque</span><span class="v">Full-Stack TypeScript</span></div>
+          <div class="fact"><span class="k">Estado</span><span class="v a">● Disponible</span></div>
+        </div>
+      </div>
+      <div class="about">
+        <p data-rv>Soy <strong>Camilo Alejandro Martínez Pujol</strong>, ingeniero informático graduado de la <strong>Universidad de Matanzas en julio de 2026</strong> y <strong>radicado en Montevideo, Uruguay</strong>. Ya no soy estudiante: hoy diseño, construyo y mantengo software de punta a punta, del esquema de datos al último pixel de la interfaz.</p>
+        <p data-rv style="--d:.08s">Mi trabajo más profundo es <span class="hl">signal-core</span> (antes LATTICE): un motor de estado para la capa intermedia del dominio en el backend. Captura lo que vive entre un input y la acción que lo persiste, y aplica por configuración declarativa las garantías del dominio: rechazar entradas inválidas, derivar valores consistentes, suprimir cambios irrelevantes, reaccionar a transiciones, deshacer, explicar y compensar.</p>
+        <p data-rv style="--d:.16s">La regla que lo gobierna todo: <span class="hl">si no pediste una capability, su método no existe en el tipo</span>. El error de "faltó habilitar algo" lo encuentra el compilador, no un usuario en producción. Esa misma idea aplica cómo trabajo en cualquier proyecto.</p>
+        <div class="prins" data-rv style="--d:.2s">
+          <div class="prin"><i>// 01</i><b>Clean Architecture</b><span>El dominio manda; el resto depende de él.</span></div>
+          <div class="prin"><i>// 02</i><b>SOLID</b><span>Responsabilidad única y contratos claros.</span></div>
+          <div class="prin"><i>// 03</i><b>GRASP</b><span>Cada comportamiento asignado con justificación.</span></div>
+          <div class="prin"><i>// 04</i><b>GoF</b><span>Builder + Registry como núcleo de signal-core.</span></div>
+          <div class="prin"><i>// 05</i><b>Paridad</b><span>Un store que proyecta un cálculo no puede mentir: se testea contra el dominio.</span></div>
+        </div>
+        <div class="stats" data-rv style="--d:.24s">
+          <div class="stat"><b>23</b><span>capabilities</span></div>
+          <div class="stat"><b>1025</b><span>tests verdes</span></div>
+          <div class="stat"><b>5</b><span>roles · RECONST</span></div>
+          <div class="stat"><b>2026</b><span>graduación</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="signal">
+  <div class="wrap">
+    <div class="shead" data-rv><span class="ix">02/</span><h2><span data-sc>SIGNAL-CORE</span></h2><div class="ln"></div></div>
+    <div class="sintro">
+      <div data-rv>
+        <p class="pkg">pnpm add @mi-org/signal-core</p>
+        <h3>Un motor de estado para la <b>capa intermedia del dominio</b>, no otro store de frontend.</h3>
+        <p class="lead">Agnóstico de runtime y de framework HTTP: el mismo store corre en Node, Deno, Bun, Lambda, Workers o un test unitario sin cambiar una línea. Los bindings de React, Vue y DOM vanilla son opcionales y viven en el último tier. El frontend es un consumidor más, no el centro.</p>
+        <div class="hcta" style="margin-top:22px">
+          <a class="btn s mag" href="#lab">Probar el contrato ↓</a>
+          <a class="btn g mag" href="https://github.com/CamiloAsere" target="_blank" rel="noopener">Repositorio ↗</a>
+        </div>
+      </div>
+      <div data-rv style="--d:.1s">
+        <svg class="diagram" viewBox="0 0 760 420" role="img" aria-label="Diagrama del pipeline de signal-core">
+          <defs>
+            <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38E1FF"/><stop offset="1" stop-color="#8B7CFF"/></linearGradient>
+            <linearGradient id="gB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C8F542"/><stop offset="1" stop-color="#38E1FF"/></linearGradient>
+            <filter id="gl"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g font-family="JetBrains Mono, monospace" font-size="11">
+            <text x="28" y="34" fill="#5D6B85">INPUTS</text>
+            <g fill="#0F1728" stroke="#2A3550">
+              <rect x="24" y="52" width="132" height="34" rx="8"/><rect x="24" y="102" width="132" height="34" rx="8"/><rect x="24" y="152" width="132" height="34" rx="8"/>
+            </g>
+            <text x="42" y="74" fill="#EAF0FA">usuario</text><text x="42" y="124" fill="#EAF0FA">evento</text><text x="42" y="174" fill="#EAF0FA">sistema ext.</text>
+            <g stroke="url(#gB)" stroke-width="1.6" fill="none" class="flow" filter="url(#gl)">
+              <path d="M156 69 C 210 69, 210 150, 262 150"/><path d="M156 119 C 210 119, 210 165, 262 165"/><path d="M156 169 C 210 169, 210 180, 262 180"/>
+            </g>
+            <rect x="262" y="46" width="236" height="300" rx="14" fill="#0B1120" stroke="#38E1FF" stroke-opacity=".45"/>
+            <text x="282" y="74" fill="#38E1FF" font-size="12">STORE · configuración</text>
+            <g>
+              <rect x="282" y="90" width="196" height="30" rx="7" fill="#101A2C" stroke="#C8F542" stroke-opacity=".4"/><text x="296" y="110" fill="#C8F542">validation · rechaza</text>
+              <rect x="282" y="128" width="196" height="30" rx="7" fill="#101A2C" stroke="#38E1FF" stroke-opacity=".4"/><text x="296" y="148" fill="#38E1FF">computed · deriva</text>
+              <rect x="282" y="166" width="196" height="30" rx="7" fill="#101A2C" stroke="#8B7CFF" stroke-opacity=".4"/><text x="296" y="186" fill="#8B7CFF">equality · suprime</text>
+              <rect x="282" y="204" width="196" height="30" rx="7" fill="#101A2C" stroke="#FF3D9A" stroke-opacity=".4"/><text x="296" y="224" fill="#FF3D9A">trigger · transición</text>
+              <rect x="282" y="242" width="196" height="30" rx="7" fill="#101A2C" stroke="#FFB020" stroke-opacity=".4"/><text x="296" y="262" fill="#FFB020">history / trace</text>
+              <rect x="282" y="280" width="196" height="30" rx="7" fill="#101A2C" stroke="#3DDC97" stroke-opacity=".4"/><text x="296" y="300" fill="#3DDC97">workflow · compensa</text>
+            </g>
+            <g stroke="url(#gA)" stroke-width="1.6" fill="none" class="flow" filter="url(#gl)">
+              <path d="M498 130 C 560 130, 560 90, 612 90"/><path d="M498 180 C 560 180, 560 150, 612 150"/><path d="M498 230 C 560 230, 560 210, 612 210"/><path d="M498 292 C 560 292, 560 270, 612 270"/>
+            </g>
+            <text x="612" y="34" fill="#5D6B85">SALIDAS</text>
+            <g fill="#0F1728" stroke="#2A3550">
+              <rect x="612" y="72" width="124" height="34" rx="8"/><rect x="612" y="132" width="124" height="34" rx="8"/><rect x="612" y="192" width="124" height="34" rx="8"/><rect x="612" y="252" width="124" height="34" rx="8"/>
+            </g>
+            <text x="628" y="94" fill="#C8F542">derivados</text><text x="628" y="154" fill="#FF4D5E">rechazos</text><text x="628" y="214" fill="#FF3D9A">hechos</text><text x="628" y="276" fill="#3DDC97">persistencia</text>
+            <text x="282" y="332" fill="#5D6B85" font-size="10">cada capability es opt-in y se refleja en el tipo</text>
+            <text x="24" y="392" fill="#5D6B85" font-size="10">tier 1 lógica pura → tier 2 reversibilidad → tier 3 orquestación → tier 4 operación → tier 5 adaptadores</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="bf">
+      <div class="bfc" data-rv><b>01 · Agnóstico de runtime</b><p>No depende de <span class="mono">window</span> ni de un bundle de frontend. Node, Deno, Bun, AWS Lambda, Cloudflare Workers o un test unitario: el mismo store, sin cambios.</p></div>
+      <div class="bfc" data-rv style="--d:.08s"><b>02 · Agnóstico de framework</b><p>No compite con Express, Fastify, Hono o NestJS: vive dentro de un handler, un caso de uso, un worker o un cron. Tu arquitectura decide dónde encaja.</p></div>
+      <div class="bfc" data-rv style="--d:.16s"><b>03 · Workflows compensables</b><p>Cuando una operación cruza varios efectos externos y el proceso muere a mitad, <span class="mono">try/catch</span> no alcanza: no persiste el plan. signal-core persiste el log y compensa en LIFO al reiniciar.</p></div>
+    </div>
+
+    <div class="block">
+      <p class="subhead">Tres vías · elegí por store, no por paquete</p>
+      <div class="kitwrap">
+        <div>
+          <div class="tabs" id="kitTabs" role="tablist"></div>
+          <div class="codebox"><div class="codebar"><span id="kitFile">kit.ts</span><button class="mini" id="kitCopy">Copiar</button></div><pre id="kitCode"></pre></div>
+        </div>
+        <div>
+          <table class="traits"><thead><tr><th>Rasgo</th><th id="kitName">createStore</th></tr></thead><tbody id="kitTraits"></tbody></table>
+          <p class="note" id="kitNote"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="subhead">23 capabilities · 5 tiers · 6 expuestas por el kit</p>
+      <div class="ctools">
+        <input class="inp" id="capSearch" type="search" placeholder="buscar capability…" aria-label="Buscar capability">
+        <div id="capTiers" style="display:flex;gap:7px;flex-wrap:wrap"></div>
+        <select class="inp" id="capSort" aria-label="Ordenar"><option value="tier">orden: tier</option><option value="name">orden: nombre</option></select>
+        <label class="sw"><input type="checkbox" id="capKit"><span class="track"></span>sólo kit</label>
+        <span class="mono" id="capCount" style="font-size:11px;color:var(--dim)"></span>
+      </div>
+      <div class="cgrid" id="capGrid"></div>
+      <div class="cdetail" id="capDetail"></div>
+    </div>
+
+    <div class="block">
+      <p class="subhead">Distribución por naturaleza</p>
+      <div class="tiers">
+        <div class="bars" id="tierBars"></div>
+        <div class="tnote">
+          <b>tier 5 · adaptadores</b><br>Bindings opcionales de presentación: React, Vue y DOM vanilla. Viven en <span style="color:var(--cyan)">infrastructure/bindings/*</span> y no forman parte del núcleo: el motor no depende de ninguno.<br><br>
+          <b>1025 tests · 104 archivos</b><br>Incluye dos suites de paridad que comparan los stores de factura contra <span style="color:var(--cyan)">Factura.calcular()</span> con las mismas fixtures. Si el dominio cambia la fórmula y el store no, el test rompe.
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="subhead">Caso canónico · medical-forms (producción)</p>
+      <div class="case">
+        <div>
+          <table class="ctable">
+            <thead><tr><th>Store</th><th>Vía</th><th>Qué demuestra</th></tr></thead>
+            <tbody>
+              <tr><td>FacturaStore</td><td>defineStore</td><td>Proyección de Factura.calcular() en un draft editable con compute, validate, equal, trigger, history y trace.</td></tr>
+              <tr><td>FacturaCalculatorStore</td><td>SignalBuilder</td><td>La misma proyección en la vía cruda: verifica que las dos vías dan el mismo resultado.</td></tr>
+              <tr><td>SignosVitalesStore</td><td>RAW + domainEvents</td><td>Publica hechos clínicos (temperatura alta, taquicardia) al bus DDD compartido.</td></tr>
+            </tbody>
+          </table>
+          <p class="note">El "por qué" se documenta, el "cómo" se estandariza: todo store crudo lleva un comentario de una línea explicando qué capability del kit le faltó.</p>
+        </div>
+        <div class="panel" style="background:linear-gradient(160deg,#0C1424,#101A2C)">
+          <h4 style="color:var(--cyan)">Paridad verificada</h4>
+          <svg viewBox="0 0 420 200" style="width:100%;height:auto" role="img" aria-label="Gráfico de paridad entre dominio y stores">
+            <g font-family="JetBrains Mono, monospace" font-size="10">
+              <line x1="40" y1="170" x2="400" y2="170" stroke="#2A3550"/>
+              <line x1="40" y1="20" x2="40" y2="170" stroke="#2A3550"/>
+              <g id="parityBars"></g>
+              <text x="40" y="190" fill="#5D6B85">6 fixtures · dominio vs kit vs RAW · diferencias = 0</text>
+            </g>
+          </svg>
+          <p style="color:var(--mut);font-size:13px;margin-top:10px">Cada barra es una fixture: las tres series coinciden exactamente. Ese es el contrato de la librería: <strong style="color:var(--lime)">proyectar sin mentir</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block" style="margin-bottom:0">
+      <p class="subhead">Workflow compensable · ejecutalo y provocá el fallo</p>
+      <div class="wf">
+        <div class="panel">
+          <h4>Control del workflow</h4>
+          <div class="ctrl"><label for="wfFail">Fallar en el step</label><select class="inp" id="wfFail"><option value="-1">sin fallo</option><option value="0">1 · subir-portada</option><option value="1">2 · generar-isbn</option><option value="2">3 · marcar-publicado</option><option value="3">4 · notificar-catalogo</option></select></div>
+          <div class="ctrl"><label for="wfMode">Modo de fallo</label><select class="inp" id="wfMode"><option value="error">error controlado → compensa ya</option><option value="crash">crash del proceso → recovery</option></select></div>
+          <div class="ctrl"><label for="wfSpeed">Velocidad · <span id="wfSpeedOut" class="mono">420</span> ms/step</label><input type="range" id="wfSpeed" min="120" max="1200" step="60" value="420"></div>
+          <div class="railbtns">
+            <button class="btn s" id="wfRun" style="padding:11px 16px">runWorkflow()</button>
+            <button class="mini" id="wfRecover" disabled>recoverWorkflow()</button>
+            <button class="mini" id="wfReset">reiniciar</button>
+          </div>
+          <p class="note" style="border-left-color:var(--amb)">Compensación LIFO: el último step aplicado es el primero en deshacerse. En modo crash el log queda persistido y el recovery corre al arranque.</p>
+        </div>
+        <div>
+          <div class="wfsteps" id="wfSteps"></div>
+          <div class="wfbanner" id="wfBanner">En reposo · wf-publicar-libro listo para ejecutarse.</div>
+          <div class="log" id="wfLog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="lab">
+  <div class="wrap">
+    <div class="shead" data-rv><span class="ix">03/</span><h2><span data-sc>LABORATORIO</span></h2><div class="ln"></div></div>
+    <p class="lead" data-rv style="margin-bottom:26px">Un carrito real corriendo con el contrato de signal-core. Mové los controles: el código, la superficie de tipos y el comportamiento cambian en el momento. Apagá <span class="mono" style="color:var(--lime)">history</span> y <span class="mono" style="color:var(--red)">undo()</span> deja de compilar; apagá <span class="mono" style="color:var(--lime)">validate</span> y el ítem inválido entra.</p>
+    <div class="lab">
+      <aside class="rail">
+        <h4><span>Panel de control</span><span style="color:var(--dim)">vivo</span></h4>
+        <div class="grp">
+          <label class="ctrl" style="display:block"><span style="display:block;font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px">Vía de API</span></label>
+          <div class="tabs" id="labKit" style="margin-bottom:0"></div>
+        </div>
+        <div class="grp">
+          <div class="swlist">
+            <label class="sw"><input type="checkbox" id="swCompute" checked><span class="track"></span>compute</label>
+            <label class="sw"><input type="checkbox" id="swValidate" checked><span class="track"></span>validate</label>
+            <label class="sw"><input type="checkbox" id="swEqual"><span class="track"></span>equal</label>
+            <label class="sw" id="swTriggerWrap"><input type="checkbox" id="swTrigger" checked><span class="track"></span>trigger</label>
+            <label class="sw"><input type="checkbox" id="swHistory" checked><span class="track"></span>history</label>
+            <label class="sw"><input type="checkbox" id="swTrace" checked><span class="track"></span>trace</label>
+          </div>
+        </div>
+        <div class="grp">
+          <div class="ctrl"><label for="selSev">severity de la regla</label><select class="inp" id="selSev"><option value="error">error · bloquea el set</option><option value="warning">warning · deja pasar</option></select></div>
+          <div class="ctrl"><label for="rngUmbral">umbral envío gratis · <span id="outUmbral" class="mono">5000</span></label><input type="range" id="rngUmbral" min="1000" max="12000" step="500" value="5000"></div>
+          <div class="ctrl"><label for="selProd">producto a agregar</label><select class="inp" id="selProd"></select></div>
+          <div class="ctrl"><label>cantidad</label><div class="stepper"><button id="qDec" aria-label="Menos">−</button><input class="inp" id="qVal" type="number" min="1" max="9" value="1" aria-label="Cantidad"><button id="qInc" aria-label="Más">+</button></div></div>
+        </div>
+        <div class="grp">
+          <div class="railbtns">
+            <button class="mini" id="btnReset">reset</button>
+            <button class="mini" id="btnRandom">aleatorio</button>
+            <button class="mini" id="btnCopy">copiar código</button>
+            <button class="mini" id="btnDl">descargar .ts</button>
+          </div>
+          <p class="note">Cambiar la configuración reconstruye el store con los ítems actuales como seed: los triggers no disparan en el nacimiento, sólo en transiciones.</p>
+        </div>
+      </aside>
+      <div class="labmain">
+        <div class="codebox"><div class="codebar"><span id="labFile">carrito.ts</span><span id="labKitBadge" style="color:var(--vio)">defineStore</span></div><pre id="labCode"></pre></div>
+        <div class="types">
+          <h4>Superficie de tipos · tocá un método</h4>
+          <div id="typeSurface"></div>
+          <div class="cerr" id="cerr"></div>
+        </div>
+        <div class="rt full">
+          <div class="rtgrid">
+            <div>
+              <table class="cart"><thead><tr><th>ítem</th><th>precio</th><th>cant.</th><th>subtotal</th><th></th></tr></thead><tbody id="cartRows"></tbody></table>
+              <div class="acts">
+                <button class="mini" id="aAdd">agregarItem()</button>
+                <button class="mini" id="aBad">set inválido (cant. −1)</button>
+                <button class="mini" id="aDup">nueva referencia, mismo contenido</button>
+                <button class="mini" id="aClear">vaciar()</button>
+                <button class="mini" id="aUndo">undo()</button>
+                <button class="mini" id="aRedo">redo()</button>
+              </div>
+              <p class="note">La UI nunca llama <span style="color:var(--red)">store.set()</span> directo: consume el wrapper de acciones con nombre (agregarItem, quitarItem, vaciar).</p>
+            </div>
+            <div class="deriv">
+              <div class="dbox"><span>get('total')</span><b id="dTotal">0</b><span class="ty" id="dType">→ number</span></div>
+              <div class="dbox env" id="dEnvBox"><span>get('envioGratis')</span><b id="dEnv">false</b><span class="ty" id="dEnvTy">trigger: false → true</span></div>
+              <div class="counters">
+                <span class="cnt">suprimidos <b id="cSup">0</b></span>
+                <span class="cnt">rechazos <b id="cRej">0</b></span>
+                <span class="cnt">decisiones <b id="cDec">0</b></span>
+                <span class="cnt">historial <b id="cHist">0/0</b></span>
+              </div>
+            </div>
+          </div>
+          <div class="log" id="labLog" style="height:150px"></div>
+          <p class="note" style="border-left-color:var(--amb)">Límites conocidos del kit: <span style="color:var(--amb)">getSnapshot()</span> devuelve sólo el state base (sin derivados) y <span style="color:var(--amb)">validate: []</span> habilita isValid en el tipo pero lanza CapabilityNotEnabledError en runtime: pasá al menos una regla, o no pases validate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proyectos">
+  <div class="wrap">
+    <div class="shead" data-rv><span class="ix">04/</span><h2><span data-sc>PROYECTOS</span></h2><div class="ln"></div></div>
+    <div class="pstack" id="pstack"></div>
+  </div>
+</section>
+
+<section class="sec" id="trayectoria">
+  <div class="wrap">
+    <div class="shead" data-rv><span class="ix">05/</span><h2><span data-sc>TRAYECTORIA</span></h2><div class="ln"></div></div>
+    <div class="egrid">
+      <div class="tline" id="tline"></div>
+      <div>
+        <div class="langs" data-rv>
+          <div class="lang"><h4>Español <span class="lb">Nativo</span></h4><p>Lengua materna. Documentación técnica y requisitos formales en español.</p></div>
+          <div class="lang"><h4>Inglés <span class="lb">Certificado</span></h4><p>Nivel básico certificado por el título universitario · lectura técnica fluida de documentación, papers y código.</p></div>
+        </div>
+        <div class="tnote" data-rv style="--d:.12s;margin-top:16px;border-color:rgba(255,176,32,.35)">
+          <b>$</b> echo "la documentación también es código" → requisitos con <b>IEEE 830</b>, plantillas de proyección por dominio y tests de paridad que impiden que un store mienta.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contacto">
+  <div class="wrap">
+    <div class="shead" data-rv><span class="ix">06/</span><h2><span data-sc>CONTACTO</span></h2><div class="ln"></div></div>
+    <h3 class="bigcta" data-rv><span data-sc>¿CONSTRUIMOS</span><br><span class="out" data-sc>ALGO JUNTOS?</span></h3>
+    <div class="crows" data-rv>
+      <div class="crow"><span class="ck">Email</span><span class="cv a">camilo9mz5@gmail.com</span><button class="mini" data-copy="camilo9mz5@gmail.com">Copiar</button></div>
+      <a class="crow" href="https://github.com/CamiloAsere" target="_blank" rel="noopener"><span class="ck">GitHub</span><span class="cv">github.com/CamiloAsere</span><span class="arr">↗</span></a>
+      <a class="crow" href="https://wa.me/5355854787" target="_blank" rel="noopener"><span class="ck">WhatsApp / Tel</span><span class="cv">+53 55854787</span><span class="arr">↗</span></a>
+      <div class="crow"><span class="ck">Ubicación</span><span class="cv">Montevideo, Uruguay · <span class="js-clk">--:--:--</span> GMT-3</span><span class="arr">◎</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 <b>Camilo Alejandro Martínez Pujol</b> · Ingeniero Informático</span>
+    <span>signal-core · <b>MIT</b> · hecho a mano en Montevideo</span>
+    <a href="#inicio">volver arriba ↑</a>
+  </div>
+</footer>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FINE = window.matchMedia('(pointer: fine)').matches;
+var $ = function(id){ return document.getElementById(id); };
+var el = function(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined) e.textContent=txt; return e; };
+var money = function(n){ return n.toLocaleString('es-UY'); };
+
+/* ---------- reloj ---------- */
+function clock(){
+  try{
+    var f=new Intl.DateTimeFormat('es-UY',{timeZone:'America/Montevideo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+    var t=f.format(new Date());
+    var n=document.querySelectorAll('.js-clk');
+    for(var i=0;i<n.length;i++) n[i].textContent=t;
+  }catch(e){}
+}
+clock(); setInterval(clock,1000);
+
+/* ---------- audio ---------- */
+var SND={on:true,ctx:null};
+try{ var sv=localStorage.getItem('cm-snd'); if(sv==='0') SND.on=false; }catch(e){}
+function actx(){
+  if(SND.ctx) return SND.ctx;
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) return null;
+  try{ SND.ctx=new AC(); }catch(e){ SND.ctx=null; }
+  return SND.ctx;
+}
+function beep(kind){
+  if(!SND.on) return;
+  var c=actx(); if(!c) return;
+  if(c.state==='suspended'){ try{ c.resume(); }catch(e){} }
+  var map={ok:[660,880,'sine',.05,.13],bad:[190,110,'sawtooth',.05,.2],soft:[420,420,'sine',.03,.08],
+           undo:[520,300,'triangle',.045,.16],trig:[740,1180,'sine',.055,.26],step:[520,620,'square',.028,.07],
+           comp:[400,240,'triangle',.045,.18],crash:[150,70,'sawtooth',.06,.34]};
+  var p=map[kind]||map.ok;
+  try{
+    var o=c.createOscillator(), g=c.createGain(), t=c.currentTime;
+    o.type=p[2]; o.frequency.setValueAtTime(p[0],t); o.frequency.exponentialRampToValueAtTime(Math.max(40,p[1]),t+p[4]);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(p[3],t+.012); g.gain.exponentialRampToValueAtTime(0.0001,t+p[4]);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+p[4]+.03);
+  }catch(e){}
+}
+function paintSnd(){
+  var b=$('snd'); b.classList.toggle('off',!SND.on); b.setAttribute('aria-pressed',String(SND.on));
+  $('sndTxt').textContent = SND.on?'SONIDO ON':'SONIDO OFF';
+}
+$('snd').addEventListener('click',function(){
+  SND.on=!SND.on; try{ localStorage.setItem('cm-snd',SND.on?'1':'0'); }catch(e){}
+  paintSnd(); if(SND.on) beep('ok');
+});
+paintSnd();
+
+/* ---------- toasts ---------- */
+function toast(msg,kind){
+  var t=el('div','toast'+(kind?' '+kind:''),msg);
+  $('toasts').appendChild(t);
+  setTimeout(function(){ t.classList.add('out'); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },320); },2600);
+  var kids=$('toasts').children;
+  while(kids.length>4) $('toasts').removeChild(kids[0]);
+}
+
+/* ---------- reveal / scramble ---------- */
+var rvIO=new IntersectionObserver(function(en){
+  en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rvIO.unobserve(e.target); } });
+},{threshold:.15});
+function observeRv(root){
+  var n=(root||document).querySelectorAll('[data-rv], .shead');
+  for(var i=0;i<n.length;i++) rvIO.observe(n[i]);
+}
+var CH='!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789';
+function scramble(node){
+  var txt=node.getAttribute('data-text');
+  if(RM){ node.textContent=txt; return; }
+  var q=[],f=0,i;
+  for(i=0;i<txt.length;i++){ var s=Math.floor(Math.random()*12); q.push({c:txt[i],s:s,e:s+9+Math.floor(Math.random()*15)}); }
+  function step(){
+    var out='',done=0;
+    for(var j=0;j<q.length;j++){
+      var it=q[j];
+      if(f>=it.e){ done++; out+=it.c; }
+      else if(f>=it.s){ out+='<span class="scr">'+CH[Math.floor(Math.random()*CH.length)]+'</span>'; }
+      else out+='\u00A0';
+    }
+    node.innerHTML=out; f++;
+    if(done<q.length) requestAnimationFrame(step); else node.textContent=txt;
+  }
+  step();
+}
+var scIO=new IntersectionObserver(function(en){
+  en.forEach(function(e){ if(e.isIntersecting){ scramble(e.target); scIO.unobserve(e.target); } });
+},{threshold:.4});
+function observeSc(){
+  var n=document.querySelectorAll('[data-sc]');
+  for(var i=0;i<n.length;i++){ if(!n[i].getAttribute('data-text')){ n[i].setAttribute('data-text',n[i].textContent); scIO.observe(n[i]); } }
+}
+
+/* ---------- nav ---------- */
+var burger=$('burger');
+burger.addEventListener('click',function(){
+  var o=document.body.classList.toggle('mo');
+  burger.setAttribute('aria-expanded',String(o));
+});
+var mlinks=document.querySelectorAll('#menu a');
+for(var mi=0;mi<mlinks.length;mi++) mlinks[mi].addEventListener('click',function(){ document.body.classList.remove('mo'); burger.setAttribute('aria-expanded','false'); });
+var ZONES={inicio:['#C8F542','#8B7CFF'],sobre:['#38E1FF','#C8F542'],signal:['#38E1FF','#FF3D9A'],lab:['#8B7CFF','#38E1FF'],proyectos:['#FF3D9A','#FFB020'],trayectoria:['#FFB020','#8B7CFF'],contacto:['#C8F542','#3DDC97']};
+var zIO=new IntersectionObserver(function(en){
+  en.forEach(function(e){
+    if(!e.isIntersecting) return;
+    var z=ZONES[e.target.id]; if(z){ document.body.style.setProperty('--auraA',z[0]); document.body.style.setProperty('--auraB',z[1]); }
+    var a=document.querySelectorAll('.nlinks a');
+    for(var i=0;i<a.length;i++) a[i].classList.toggle('act',a[i].getAttribute('data-n')===e.target.id);
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+var secs=document.querySelectorAll('main section');
+for(var si=0;si<secs.length;si++) zIO.observe(secs[si]);
+
+var pcards=[], ticking=false;
+function onScroll(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){
+    var y=window.scrollY||0;
+    $('nav').classList.toggle('on',y>26);
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    $('prog').style.width=(h>0?(y/h)*100:0)+'%';
+    if(!RM && window.innerWidth>900){
+      for(var i=0;i<pcards.length-1;i++){
+        var r=pcards[i+1].getBoundingClientRect();
+        var top=70+22+(i+1)*24, range=window.innerHeight-top;
+        var p=Math.min(1,Math.max(0,(window.innerHeight-r.top)/range));
+        pcards[i].style.transform='scale('+(1-p*.05).toFixed(4)+')';
+        pcards[i].style.filter='brightness('+(1-p*.3).toFixed(3)+')';
+      }
+    }
+    ticking=false;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll);
+
+/* ---------- glow + magnet ---------- */
+if(FINE && !RM){
+  var g=$('glow'), gx=innerWidth/2, gy=innerHeight/3, tx=gx, ty=gy;
+  window.addEventListener('pointermove',function(e){ tx=e.clientX; ty=e.clientY; },{passive:true});
+  (function loop(){ gx+=(tx-gx)*.08; gy+=(ty-gy)*.08; g.style.transform='translate('+(gx-230)+'px,'+(gy-230)+'px)'; requestAnimationFrame(loop); })();
+  document.addEventListener('mousemove',function(e){
+    var b=e.target.closest ? e.target.closest('.mag') : null;
+    if(!b) return;
+    var r=b.getBoundingClientRect();
+    b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.12)+'px,'+((e.clientY-r.top-r.height/2)*.2-3)+'px)';
+  });
+  document.addEventListener('mouseout',function(e){
+    var b=e.target.closest ? e.target.closest('.mag') : null;
+    if(b) b.style.transform='';
+  });
+} else { $('glow').style.display='none'; }
+
+/* ---------- terminal ---------- */
+var TL=[
+  ['c','whoami'],
+  ['o','camilo.martinez — ingeniero informático · full-stack'],
+  ['c','cat titulo.txt'],
+  ['k','Universidad de Matanzas · graduado en julio de 2026'],
+  ['c','cat ubicacion.txt'],
+  ['o','Montevideo, Uruguay · GMT-3 · antes: Matanzas, Cuba'],
+  ['c','pnpm ls @mi-org/signal-core'],
+  ['o','@mi-org/signal-core · 23 capabilities · 5 tiers'],
+  ['k','✓ 1025 tests en 104 archivos · MIT'],
+  ['c','./estado.sh'],
+  ['k','✓ disponible para nuevos retos']
+];
+function term(){
+  var box=$('term'), i=0;
+  function line(cls){ var d=el('div','tl-'+cls); box.appendChild(d); return d; }
+  if(RM){
+    TL.forEach(function(l){ line(l[0]).textContent=l[1]; });
+    var e=line('c'); e.innerHTML='<span class="tcur"></span>'; return;
+  }
+  function next(){
+    if(i>=TL.length){ var e=line('c'); e.innerHTML='<span class="tcur"></span>'; return; }
+    var l=TL[i++], d=line(l[0]);
+    if(l[0]==='c'){
+      var j=0;
+      (function type(){ d.textContent=l[1].slice(0,j); j++; if(j<=l[1].length) setTimeout(type,30); else setTimeout(next,170); })();
+    } else { d.textContent=l[1]; setTimeout(next,230); }
+  }
+  setTimeout(next,500);
+}
+term();
+
+/* ---------- ticker ---------- */
+(function(){
+  var words=['signal-core','TypeScript','React','Node.js','Prisma','PostgreSQL','Clean Architecture','SOLID','GRASP','GoF','Builder Pattern','Capability Registry','Workflows LIFO','Deno · Bun · Workers','Docker','Telegraf','PyQt6','Apriori'];
+  var t=$('ttrack');
+  for(var k=0;k<2;k++){
+    var g=el('div','tgrp');
+    words.forEach(function(w){ g.appendChild(el('span',null,w)); g.appendChild(el('i',null,'◆')); });
+    t.appendChild(g);
+  }
+})();
+
+/* ---------- highlight ---------- */
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function hl(code){
+  var rx=/(\/\/[^\n]*)|('(?:[^'\\]|\\.)*')|(\b(?:import|from|export|const|let|interface|function|return|new|type|readonly|number|string|boolean|true|false|async|await|void)\b)|(\b\d+(?:\.\d+)?\b)|(\b[A-Z][A-Za-z0-9_]*\b)|(\b[a-z][A-Za-z0-9_]*(?=\())/g;
+  return esc(code).replace(rx,function(m,c,s,k,n,t,f){
+    if(c) return '<span class="c">'+c+'</span>';
+    if(s) return '<span class="s">'+s+'</span>';
+    if(k) return '<span class="k">'+k+'</span>';
+    if(n) return '<span class="n">'+n+'</span>';
+    if(t) return '<span class="t">'+t+'</span>';
+    if(f) return '<span class="f">'+f+'</span>';
+    return m;
+  });
+}
+function copyText(txt,btn){
+  function done(){ var o=btn.textContent; btn.textContent='¡copiado!'; btn.classList.add('ok'); beep('soft'); setTimeout(function(){ btn.textContent=o; btn.classList.remove('ok'); },1500); }
+  function fallback(){
+    var ta=el('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('No se pudo copiar','bad'); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ fallback(); }); }
+  else fallback();
+}
+var cp=document.querySelectorAll('[data-copy]');
+for(var ci=0;ci<cp.length;ci++) (function(b){ b.addEventListener('click',function(){ copyText(b.getAttribute('data-copy'),b); }); })(cp[ci]);
+
+/* ---------- kits ---------- */
+var KITS={
+  create:{name:'createStore',file:'kit laxo',
+    code:"import { createStore } from '@mi-org/signal-core';\n\n// Kit laxo: 3-4 keys, derivados que no importa tipar.\nexport const carrito = createStore({\n  state: { items: [] },\n  compute: {\n    total: (s) => s.items.reduce((a, i) => a + i.precio * i.cantidad, 0),\n  },\n  history: true,\n});\n\ncarrito.get('total');   // unknown → cast manual\ncarrito.undo();         // existe: pediste history",
+    traits:[['Firma','createStore({ state, ... })'],['T (inputs)','inferido desde state'],['D (derivados)','implícito {} · compute libre'],['get(derivado)','unknown (cast manual)'],['set(derivado)','no compila'],['compute exhaustivo','no'],['Wrapper de acciones','necesita cast']],
+    note:'Regla corta: sin derivados que te importe tipar, el kit laxo es la vía por defecto. Si dudás entre laxo y tipado: tipado.'},
+  define:{name:'defineStore',file:'kit tipado',
+    code:"import { defineStore } from '@mi-org/signal-core';\n\ninterface CarritoState { items: Item[] }\ninterface CarritoDerived {\n  total: number;\n  envioGratis: boolean;\n}\n\nexport const carrito = defineStore<CarritoState, CarritoDerived>()({\n  state: { items: [] },\n  compute: {\n    total: (s) => s.items.reduce((a, i) => a + i.precio * i.cantidad, 0),\n    envioGratis: (s) => s.total >= 5000,\n  },\n  history: true,\n});\n\nconst total: number = carrito.get('total');  // sin cast",
+    traits:[['Firma','defineStore<T, D>()({ state, ... })'],['T (inputs)','explícito en <T, D>'],['D (derivados)','explícito y exhaustivo'],['get(derivado)','D[K] · tipado'],['set(derivado)','no compila'],['compute exhaustivo','sí · toda key de D'],['Wrapper de acciones','sin casts']],
+    note:'Migrar de laxo a tipado son ~5 minutos: split de tipos + cambio de firma en el mismo kit.ts. No hay archivo que mover.'},
+  builder:{name:'SignalBuilder',file:'escape hatch',
+    code:"import { SignalBuilder } from '@mi-org/signal-core';\n\n// RAW: necesita domainEvents — publica al bus DDD compartido.\n// El kit (createStore/defineStore) no expone withDomainEvents().\nexport const signos = new SignalBuilder<SignosState>({ temp: 36.5 })\n  .withComputed({ fiebre: (s) => s.temp >= 38 })\n  .withValidation([{ on: 'temp', check: (v) => v > 30 && v < 45, message: 'Rango inválido' }])\n  .withPersistence(adapter)\n  .withHistory(100)\n  .withBatch()\n  .withDomainEvents(bus, miFactory)\n  .build();",
+    traits:[['Firma','new SignalBuilder<T>({...}).withX().build()'],['Capabilities','las 23 · sin límite de slots'],['Orden de setup','control fino, explícito'],['Parámetros extra','withHistory(maxSize), granularity…'],['Cuándo','el kit no alcanza'],['Comentario','obligatorio: por qué es RAW'],['Mezcla de vías','nunca en el mismo store']],
+    note:'No es un escalón "más avanzado": es una herramienta distinta para un problema distinto. El por qué se documenta, el cómo se estandariza.'}
+};
+var kitCur='create';
+function paintKit(){
+  var k=KITS[kitCur];
+  $('kitCode').innerHTML=hl(k.code);
+  $('kitFile').textContent=k.file;
+  $('kitName').textContent=k.name;
+  $('kitNote').textContent=k.note;
+  var tb=$('kitTraits'); tb.innerHTML='';
+  k.traits.forEach(function(r){
+    var tr=el('tr'); tr.appendChild(el('td',null,r[0])); tr.appendChild(el('td',null,r[1])); tb.appendChild(tr);
+  });
+  var bs=$('kitTabs').children;
+  for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i].getAttribute('data-k')===kitCur);
+}
+(function(){
+  var t=$('kitTabs');
+  ['create','define','builder'].forEach(function(k){
+    var b=el('button',null,KITS[k].name); b.setAttribute('data-k',k); b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ kitCur=k; paintKit(); beep('soft'); });
+    t.appendChild(b);
+  });
+  paintKit();
+  $('kitCopy').addEventListener('click',function(){ copyText(KITS[kitCur].code,this); });
+})();
+
+/* ---------- capabilities ---------- */
+var TIERS=[{id:1,n:'Lógica pura',c:'#38E1FF'},{id:2,n:'Reversibilidad',c:'#8B7CFF'},{id:3,n:'Orquestación',c:'#FF3D9A'},{id:4,n:'Operación',c:'#FFB020'}];
+var CAPS=[
+ {n:'computed',t:1,kit:'compute',d:'Derivados puros recalculados desde el state.',api:'.withComputed({ total: (s) => ... })'},
+ {n:'validation',t:1,kit:'validate',d:'Reglas sobre inputs: error rechaza, warning avisa.',api:'.withValidation([{ on, check, message }])'},
+ {n:'equality',t:1,kit:'equal',d:'Comparador por contenido: suprime sets equivalentes.',api:'.withEquality({ items: (a, b) => ... })'},
+ {n:'trigger',t:1,kit:'trigger',d:'Dispara sólo en la transición false → true.',api:'.withTrigger([{ on, when, do }])'},
+ {n:'scan',t:1,kit:null,d:'Acumuladores con memoria sobre la secuencia de cambios.',api:'.withScan({ ... })'},
+ {n:'asyncComputed',t:1,kit:null,d:'Derivados async con retries, timeout y fallback.',api:'.withAsyncComputed({ ... })'},
+ {n:'cache',t:1,kit:null,d:'Memoización de cálculos costosos por clave.',api:'.withCache({ ... })'},
+ {n:'vectorMath',t:1,kit:null,d:'Operaciones vectoriales sobre estado numérico.',api:'.withVectorMath({ ... })'},
+ {n:'prioritized',t:1,kit:null,d:'Prioridad entre reglas y derivados que compiten.',api:'.withPrioritized({ ... })'},
+ {n:'history',t:2,kit:'history',d:'Undo/redo del store completo.',api:'.withHistory(100)'},
+ {n:'timeTravel',t:2,kit:null,d:'Navegación por puntos del historial.',api:'.withTimeTravel({ ... })'},
+ {n:'rollback',t:2,kit:null,d:'Reversión explícita a un checkpoint.',api:'.withRollback({ ... })'},
+ {n:'batch',t:2,kit:null,d:'Atomicidad: varios sets = un solo paso de undo.',api:'.withBatch() → store.batch(fn)'},
+ {n:'domainEvents',t:3,kit:null,d:'Publica hechos al bus DDD compartido.',api:'.withDomainEvents(bus, miFactory)'},
+ {n:'middlewares',t:3,kit:null,d:'Intercepta el pipeline con lógica propia.',api:'.withMiddlewares([ ... ])'},
+ {n:'channel',t:3,kit:null,d:'Canales de mensajería entre stores.',api:'.withChannel({ ... })'},
+ {n:'timeTriggered',t:3,kit:null,d:'Disparos gobernados por tiempo, no por valor.',api:'.withTimeTriggered({ ... })'},
+ {n:'trace',t:4,kit:'trace',d:'Registra cada decisión con su motivo: getRejections().',api:'.withTrace()'},
+ {n:'observability',t:4,kit:null,d:'Telemetría con presets por entorno.',api:'.withObservability({ preset })'},
+ {n:'errorReporter',t:4,kit:null,d:'Canales externos con rate-limit y timeout.',api:'.withErrorReporter({ channel })'},
+ {n:'persistence',t:4,kit:null,d:'Estado durable: localStorage, redis, lo que sea.',api:'.withPersistence(adapter)'},
+ {n:'debounce',t:4,kit:null,d:'Espera la calma antes de propagar el cambio.',api:'.withDebounce({ keys: [..], waitMs: 300 })'},
+ {n:'throttle',t:4,kit:null,d:'Leading/trailing con flush() y cancel().',api:'.withThrottle({ mode: "leading", waitMs: 300 })'}
+];
+var capF={q:'',tier:0,kit:false,sort:'tier',sel:null};
+function tierOf(id){ for(var i=0;i<TIERS.length;i++) if(TIERS[i].id===id) return TIERS[i]; return TIERS[0]; }
+function paintCaps(){
+  var list=CAPS.filter(function(c){
+    if(capF.tier && c.t!==capF.tier) return false;
+    if(capF.kit && !c.kit) return false;
+    if(capF.q && (c.n+' '+c.d).toLowerCase().indexOf(capF.q)===-1) return false;
+    return true;
+  });
+  list.sort(function(a,b){ return capF.sort==='name' ? a.n.localeCompare(b.n) : (a.t-b.t || a.n.localeCompare(b.n)); });
+  var g=$('capGrid'); g.innerHTML='';
+  list.forEach(function(c){
+    var t=tierOf(c.t);
+    var b=el('button','cap'+(capF.sel===c.n?' sel':''));
+    b.style.setProperty('--tc',t.c);
+    b.appendChild(el('b',null,c.n));
+    b.appendChild(el('span','cd',c.d));
+    b.appendChild(el('span','bdg '+(c.kit?'kit':'raw'),c.kit?'KIT':'RAW'));
+    b.addEventListener('click',function(){ capF.sel=(capF.sel===c.n?null:c.n); paintCaps(); beep('soft'); });
+    g.appendChild(b);
+  });
+  if(!list.length) g.appendChild(el('p','mono','Sin resultados para ese filtro.'));
+  $('capCount').textContent=list.length+' de '+CAPS.length;
+  var d=$('capDetail');
+  if(!capF.sel){ d.classList.remove('on'); d.innerHTML=''; return; }
+  var c=null;
+  for(var i=0;i<CAPS.length;i++) if(CAPS[i].n===capF.sel) c=CAPS[i];
+  if(!c){ d.classList.remove('on'); return; }
+  var tt=tierOf(c.t);
+  d.classList.add('on'); d.innerHTML='';
+  var h=el('h4',null,c.n); h.style.color=tt.c; d.appendChild(h);
+  d.appendChild(el('p',null,c.d));
+  var api=el('div','api',c.api); d.appendChild(api);
+  d.appendChild(el('p',null, c.kit ? 'Expuesta por el kit mediante el slot «'+c.kit+'». Si no la pedís, sus métodos no existen en el tipo.' : 'Fuera del kit: sólo vía SignalBuilder. Todo store crudo lleva un comentario de una línea explicando por qué.'));
+  var row=el('div','railbtns'); row.style.marginTop='10px';
+  var cp2=el('button','mini','copiar API');
+  cp2.addEventListener('click',function(){ copyText(c.api,cp2); });
+  row.appendChild(cp2);
+  row.appendChild(el('span','tag','tier '+c.t+' · '+tt.n));
+  d.appendChild(row);
+}
+(function(){
+  var tf=$('capTiers');
+  var all=el('button','fchip on','todos'); all.setAttribute('data-t','0');
+  all.style.background='var(--txt)'; all.style.borderColor='var(--txt)';
+  tf.appendChild(all);
+  TIERS.forEach(function(t){
+    var b=el('button','fchip','t'+t.id+' · '+t.n.toLowerCase()); b.setAttribute('data-t',String(t.id)); b.setAttribute('data-c',t.c);
+    tf.appendChild(b);
+  });
+  tf.addEventListener('click',function(e){
+    var b=e.target.closest('.fchip'); if(!b) return;
+    capF.tier=parseInt(b.getAttribute('data-t'),10);
+    var kids=tf.children;
+    for(var i=0;i<kids.length;i++){
+      var on=kids[i]===b, c=kids[i].getAttribute('data-c')||'#EAF0FA';
+      kids[i].classList.toggle('on',on);
+      kids[i].style.background=on?c:'none'; kids[i].style.borderColor=on?c:'var(--line2)';
+    }
+    paintCaps(); beep('soft');
+  });
+  $('capSearch').addEventListener('input',function(){ capF.q=this.value.trim().toLowerCase(); paintCaps(); });
+  $('capSort').addEventListener('change',function(){ capF.sort=this.value; paintCaps(); });
+  $('capKit').addEventListener('change',function(){ capF.kit=this.checked; paintCaps(); });
+  paintCaps();
+})();
+
+/* ---------- charts ---------- */
+(function(){
+  var counts={1:0,2:0,3:0,4:0};
+  CAPS.forEach(function(c){ counts[c.t]++; });
+  var max=9, box=$('tierBars');
+  TIERS.forEach(function(t){
+    var row=el('div','bar');
+    row.appendChild(el('span',null,'t'+t.id+' · '+t.n.toLowerCase()));
+    var bt=el('div','bt'), bf=el('div','bf2');
+    bf.style.background=t.c; bf.setAttribute('data-w',(counts[t.id]/max*100)+'%');
+    bt.appendChild(bf); row.appendChild(bt);
+    row.appendChild(el('b',null,String(counts[t.id])));
+    box.appendChild(row);
+  });
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var f=e.target.querySelectorAll('.bf2');
+      for(var i=0;i<f.length;i++) (function(n,k){ setTimeout(function(){ n.style.width=n.getAttribute('data-w'); },k*110); })(f[i],i);
+      io.unobserve(e.target);
+    });
+  },{threshold:.3});
+  io.observe(box);
+  var pb=$('parityBars'), vals=[42,68,96,120,150,178], hues=['#C8F542','#38E1FF','#FF3D9A'];
+  vals.forEach(function(v,i){
+    var x=52+i*58;
+    for(var s=0;s<3;s++){
+      var r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      r.setAttribute('x',String(x+s*13)); r.setAttribute('width','11');
+      r.setAttribute('y',String(170-v)); r.setAttribute('height',String(v));
+      r.setAttribute('fill',hues[s]); r.setAttribute('opacity',s===0?'1':(s===1?'.85':'.7'));
+      if(s===2) r.setAttribute('stroke','#070A11');
+      pb.appendChild(r);
+    }
+    var tx=document.createElementNS('http://www.w3.org/2000/svg','text');
+    tx.setAttribute('x',String(x+6)); tx.setAttribute('y','184'); tx.setAttribute('fill','#5D6B85'); tx.textContent='f'+(i+1);
+    pb.appendChild(tx);
+  });
+})();
+
+/* ---------- workflow ---------- */
+var WFS=[
+ {id:'subir-portada',nm:'S3 · subir portada',cp:'S3 · borrar portada'},
+ {id:'generar-isbn',nm:'Registro · generar ISBN',cp:'Registro · liberar ISBN'},
+ {id:'marcar-publicado',nm:'DB · marcar publicado',cp:'DB · desmarcar publicado'},
+ {id:'notificar-catalogo',nm:'Bus · notificar catálogo',cp:'Bus · retirar del catálogo'}
+];
+var wf={tok:0,run:false,applied:[],st:[],crashed:false};
+function wfLog(msg,cls){
+  var l=$('wfLog'), d=el('div',cls||null,'› '+msg);
+  l.appendChild(d); l.scrollTop=l.scrollHeight;
+  while(l.children.length>60) l.removeChild(l.firstChild);
+}
+function wfPaint(){
+  var box=$('wfSteps'); box.innerHTML='';
+  WFS.forEach(function(s,i){
+    var st=wf.st[i]||'pendiente';
+    var row=el('div','step '+st);
+    row.appendChild(el('span','num',String(i+1)));
+    row.appendChild(el('span','nm',st==='compensado'||st==='compensando'?s.cp:s.nm));
+    row.appendChild(el('span','st',st));
+    box.appendChild(row);
+  });
+  $('wfRun').disabled=wf.run||wf.crashed;
+  $('wfRecover').disabled=!wf.crashed||wf.run;
+}
+function wfBanner(txt,cls){ var b=$('wfBanner'); b.className='wfbanner'+(cls?' '+cls:''); b.textContent=txt; }
+function wfSave(){ try{ localStorage.setItem('cm-wf',JSON.stringify({applied:wf.applied})); }catch(e){} }
+function wfClear(){ try{ localStorage.removeItem('cm-wf'); }catch(e){} }
+function wfReset(silent){
+  wf.tok++; wf.run=false; wf.applied=[]; wf.st=[]; wf.crashed=false; wfClear();
+  $('wfLog').innerHTML=''; wfPaint(); wfBanner('En reposo · wf-publicar-libro listo para ejecutarse.');
+  if(!silent){ wfLog('workflow reiniciado','cy'); beep('soft'); }
+}
+function wait(ms,tok){ return new Promise(function(res){ setTimeout(function(){ res(tok===wf.tok); },ms); }); }
+async function wfRun(){
+  if(wf.run||wf.crashed) return;
+  wfReset(true); wf.run=true; var tok=wf.tok;
+  var fail=parseInt($('wfFail').value,10), mode=$('wfMode').value, sp=parseInt($('wfSpeed').value,10);
+  wfBanner('Ejecutando runWorkflow() · wf-publicar-libro…'); wfLog('runWorkflow(wf-publicar-libro)','cy'); wfPaint();
+  for(var i=0;i<WFS.length;i++){
+    wf.st[i]='ejecutando'; wfPaint();
+    var alive=await wait(sp,tok); if(!alive) return;
+    if(i===fail){
+      if(mode==='crash'){
+        wf.st[i]='muerto'; wf.crashed=true; wf.run=false; wfSave(); wfPaint();
+        wfBanner('Proceso muerto en «'+WFS[i].id+'». El log persistió: '+wf.applied.length+' step(s) aplicados sin compensar.','warn');
+        wfLog('SIGKILL · proceso muerto en '+WFS[i].id,'bad');
+        wfLog('log persistido → recoverWorkflow() disponible al arranque','warn');
+        beep('crash'); toast('Crash simulado: el log sobrevivió al proceso','warn');
+        return;
+      }
+      wf.st[i]='fallido'; wfPaint(); wfLog('fallo en '+WFS[i].id+' → compensación LIFO','bad'); beep('bad');
+      await wfCompensate(tok,sp); return;
+    }
+    wf.st[i]='aplicado'; wf.applied.push(i); wfPaint(); wfLog('execute ✓ '+WFS[i].id,'ok'); beep('step');
+  }
+  wf.run=false; wfPaint(); wfBanner('Workflow completo ✓ · 4 steps aplicados, nada que compensar.','ok');
+  wfLog('workflow completado','ok'); beep('ok'); toast('Workflow completado sin fallos');
+}
+async function wfCompensate(tok,sp){
+  wf.run=true; wfPaint();
+  wfBanner('Compensando en orden inverso (LIFO)…');
+  while(wf.applied.length){
+    var i=wf.applied.pop();
+    wf.st[i]='compensando'; wfPaint();
+    var alive=await wait(sp,tok); if(!alive) return;
+    wf.st[i]='compensado'; wfPaint(); wfLog('compensate ↩ '+WFS[i].cp,'vio'); beep('comp');
+  }
+  wf.run=false; wf.crashed=false; wfClear(); wfPaint();
+  wfBanner('Estado consistente ✓ · S3 vacío, ISBN liberado, DB revertida, catálogo limpio.','ok');
+  wfLog('compensación LIFO completa · estado consistente','ok'); beep('ok'); toast('Compensación LIFO completa');
+}
+(function(){
+  wfPaint();
+  $('wfRun').addEventListener('click',function(){ wfRun(); });
+  $('wfRecover').addEventListener('click',function(){
+    if(!wf.crashed) return;
+    wfLog('recoverWorkflow() al arranque','cy'); wf.crashed=false;
+    wfCompensate(wf.tok,parseInt($('wfSpeed').value,10));
+  });
+  $('wfReset').addEventListener('click',function(){ wfReset(false); });
+  $('wfSpeed').addEventListener('input',function(){ $('wfSpeedOut').textContent=this.value; });
+  try{
+    var raw=localStorage.getItem('cm-wf');
+    if(raw){
+      var d=JSON.parse(raw);
+      if(d && d.applied && d.applied.length){
+        wf.applied=d.applied.slice(); wf.crashed=true;
+        wf.applied.forEach(function(i){ wf.st[i]='aplicado'; });
+        wfPaint(); wfBanner('Workflow interrumpido detectado al arranque · '+wf.applied.length+' step(s) sin compensar. Ejecutá recoverWorkflow().','warn');
+        wfLog('recovery: log persistido encontrado ('+wf.applied.length+' steps)','warn');
+      }
+    }
+  }catch(e){}
+})();
+
+/* ---------- motor del lab ---------- */
+function cloneItems(a){ return a.map(function(i){ return {nombre:i.nombre,precio:i.precio,cantidad:i.cantidad}; }); }
+function buildStore(cfg,seed,emit){
+  var st={items:cloneItems(seed)}, derived={}, errors={}, rejections=[], decisions=[];
+  var past=[], future=[], sup={items:0}, prevTrig=false, subs=[], seq=0;
+  function snap(){ return {items:cloneItems(st.items)}; }
+  function recompute(){
+    derived={};
+    if(!cfg.compute) return;
+    var total=st.items.reduce(function(a,i){ return a+i.precio*i.cantidad; },0);
+    derived.total=total; derived.envioGratis=total>=cfg.umbral;
+  }
+  function triggers(){
+    if(!cfg.trigger||!cfg.compute) return;
+    var cur=derived.envioGratis===true;
+    if(cur&&prevTrig!==true) emit({t:'trigger',m:'trigger · ¡envío gratis desbloqueado! total='+derived.total});
+    prevTrig=cur;
+  }
+  function rec(key,dec,why){
+    if(!cfg.trace) return;
+    seq++; decisions.unshift({n:seq,key:key,dec:dec,why:why});
+    if(decisions.length>40) decisions.pop();
+    if(dec==='rechazado'){ rejections.unshift({key:key,reason:why}); if(rejections.length>20) rejections.pop(); }
+  }
+  function set(key,value){
+    if(key!=='items'){ emit({t:'error',m:"'"+key+"' no es una key válida para set()"}); return false; }
+    var next=cloneItems(value);
+    if(cfg.validate){
+      var ok=next.every(function(i){ return i.cantidad>0; });
+      if(!ok){
+        var msg='La cantidad de cada ítem debe ser mayor a 0';
+        errors[key]=msg;
+        if(cfg.severity==='error'){ rec(key,'rechazado',msg); emit({t:'bad',m:"set('items') rechazado · "+msg}); return false; }
+        rec(key,'warning',msg); emit({t:'warn',m:'warning no bloqueante · '+msg});
+      } else if(errors[key]) delete errors[key];
+    }
+    if(cfg.equal){
+      var p=st.items;
+      var same=p.length===next.length&&p.every(function(it,i){ return it.nombre===next[i].nombre&&it.precio===next[i].precio&&it.cantidad===next[i].cantidad; });
+      if(same){ sup[key]++; rec(key,'suprimido','equal: mismo contenido, referencia nueva'); emit({t:'soft',m:'set suprimido por equal · contenido idéntico'}); return true; }
+    }
+    if(cfg.history){ past.push(snap()); if(past.length>60) past.shift(); future.length=0; }
+    st.items=next; recompute(); rec(key,'aceptado',next.length+' ítem(s)'); triggers();
+    subs.forEach(function(f){ f(st.items); });
+    emit({t:'ok',m:"set('items') aplicado · "+next.length+' ítem(s)'});
+    return true;
+  }
+  function undo(){
+    if(!cfg.history||!past.length) return false;
+    future.push(snap()); st=past.pop(); recompute(); rec('items','undo','historial'); triggers();
+    emit({t:'undo',m:'undo() · '+st.items.length+' ítem(s)'}); return true;
+  }
+  function redo(){
+    if(!cfg.history||!future.length) return false;
+    past.push(snap()); st=future.pop(); recompute(); rec('items','redo','historial'); triggers();
+    emit({t:'undo',m:'redo() · '+st.items.length+' ítem(s)'}); return true;
+  }
+  recompute(); prevTrig=cfg.compute?(derived.envioGratis===true):false;
+  return {
+    get:function(k){ return k==='items'?st.items:derived[k]; },
+    set:set, undo:undo, redo:redo,
+    canUndo:function(){ return !!cfg.history&&past.length>0; },
+    canRedo:function(){ return !!cfg.history&&future.length>0; },
+    hist:function(){ return past.length+'/'+future.length; },
+    snapshot:snap,
+    isValid:function(k){ return !errors[k]; },
+    vErrors:function(){ return Object.assign({},errors); },
+    rejects:function(){ return rejections.slice(); },
+    decs:function(){ return decisions.slice(); },
+    sup:function(k){ return sup[k]||0; },
+    subscribe:function(f){ subs.push(f); return subs.length; }
+  };
+}
+var PRODS=[{nombre:'Café',precio:100},{nombre:'Lámpara',precio:800},{nombre:'Teclado',precio:2500},{nombre:'Silla',precio:3100},{nombre:'Monitor',precio:4200}];
+var cfg={kit:'define',compute:true,validate:true,equal:false,trigger:true,history:true,trace:true,severity:'error',umbral:5000,prod:2,qty:1};
+var store=null, subOn=false, errTimer=null;
+function labLog(msg,cls){
+  var l=$('labLog'), d=el('div',cls||null,'› '+msg);
+  l.appendChild(d); l.scrollTop=l.scrollHeight;
+  while(l.children.length>50) l.removeChild(l.firstChild);
+}
+function onEvt(e){
+  var map={ok:'ok',bad:'bad',warn:'warn',soft:'cy',undo:'vio',trigger:'vio',error:'bad'};
+  labLog(e.m,map[e.t]);
+  beep(e.t==='trigger'?'trig':(e.t==='error'?'bad':e.t));
+  if(e.t==='trigger') toast(e.m,'vio');
+  if(e.t==='bad') toast(e.m,'bad');
+  paintRuntime();
+}
+function rebuild(keep){
+  var items=keep&&store?store.get('items'):[{nombre:'Café',precio:100,cantidad:2}];
+  store=buildStore(cfg,items,onEvt);
+  subOn=false;
+  paintCode(); paintTypes(); paintRuntime();
+}
+/* código generado */
+function body(p){
+  var o=[];
+  o.push(p+'state: { items: [] },');
+  if(cfg.compute){
+    o.push(p+'compute: {');
+    o.push(p+'  total: (s) => s.items.reduce((a, i) => a + i.precio * i.cantidad, 0),');
+    o.push(p+'  envioGratis: (s) => s.total >= '+cfg.umbral+',');
+    o.push(p+'},');
+  }
+  if(cfg.validate){
+    o.push(p+'validate: [');
+    o.push(p+'  {');
+    o.push(p+"    id: 'RN-CANTIDAD-POSITIVA',");
+    o.push(p+"    on: 'items',");
+    if(cfg.severity==='warning') o.push(p+"    severity: 'warning',");
+    o.push(p+'    check: (v) => v.every((i) => i.cantidad > 0),');
+    o.push(p+"    message: 'La cantidad de cada ítem debe ser mayor a 0',");
+    o.push(p+'  },');
+    o.push(p+'],');
+  }
+  if(cfg.equal){
+    o.push(p+'equal: {');
+    o.push(p+'  items: (a, b) => a.length === b.length &&');
+    o.push(p+'    a.every((i, k) => i.nombre === b[k].nombre && i.cantidad === b[k].cantidad),');
+    o.push(p+'},');
+  }
+  if(cfg.trigger&&cfg.compute){
+    o.push(p+'trigger: [');
+    o.push(p+"  { on: 'envioGratis', when: (v) => v === true, do: (ctx) => avisarEnvioGratis(ctx.snapshot) },");
+    o.push(p+'],');
+  }
+  if(cfg.history) o.push(p+'history: true,');
+  if(cfg.trace) o.push(p+'trace: true,');
+  return o;
+}
+function genCode(){
+  var L=[];
+  if(cfg.kit==='create'){
+    L.push("import { createStore } from '@mi-org/signal-core';");
+    L.push('');
+    L.push('// Kit laxo: los derivados se leen como unknown.');
+    L.push('export const carrito = createStore({');
+    L=L.concat(body('  '));
+    L.push('});');
+  } else if(cfg.kit==='define'){
+    L.push("import { defineStore } from '@mi-org/signal-core';");
+    L.push('');
+    L.push('interface CarritoState { items: Item[] }');
+    if(cfg.compute){
+      L.push('interface CarritoDerived {');
+      L.push('  total: number;');
+      L.push('  envioGratis: boolean;');
+      L.push('}');
+    }
+    L.push('');
+    L.push('export const carrito = defineStore<CarritoState, '+(cfg.compute?'CarritoDerived':'{}')+'>()({');
+    L=L.concat(body('  '));
+    L.push('});');
+  } else {
+    L.push("import { SignalBuilder } from '@mi-org/signal-core';");
+    L.push('');
+    L.push('// RAW: control fino del orden de setup, que el kit fija.');
+    L.push('export const carrito = new SignalBuilder<CarritoState>({ items: [] })');
+    if(cfg.compute){
+      L.push('  .withComputed({');
+      L.push('    total: (s) => s.items.reduce((a, i) => a + i.precio * i.cantidad, 0),');
+      L.push('    envioGratis: (s) => s.total >= '+cfg.umbral+',');
+      L.push('  })');
+    }
+    if(cfg.validate) L.push("  .withValidation([{ id: 'RN-CANTIDAD-POSITIVA', on: 'items', severity: '"+cfg.severity+"', check: (v) => v.every((i) => i.cantidad > 0), message: 'La cantidad de cada ítem debe ser mayor a 0' }])");
+    if(cfg.equal) L.push('  .withEquality({ items: (a, b) => a.length === b.length && a.every((i, k) => i.nombre === b[k].nombre) })');
+    if(cfg.trigger&&cfg.compute) L.push("  .withTrigger([{ on: 'envioGratis', when: (v) => v === true, do: (ctx) => avisarEnvioGratis(ctx.snapshot) }])");
+    if(cfg.history) L.push('  .withHistory()');
+    if(cfg.trace) L.push('  .withTrace()');
+    L.push('  .build();');
+  }
+  L.push('');
+  L.push('// La UI consume carritoActions(store) — nunca store.set() directo.');
+  return L.join('\n');
+}
+function paintCode(){
+  $('labCode').innerHTML=hl(genCode());
+  $('labKitBadge').textContent=cfg.kit==='create'?'createStore':(cfg.kit==='define'?'defineStore':'SignalBuilder');
+  $('labFile').textContent=cfg.kit==='builder'?'carrito.raw.ts':'carrito.ts';
+  var bs=$('labKit').children;
+  for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i].getAttribute('data-k')===cfg.kit);
+}
+/* superficie de tipos */
+function compileErr(method,cap){
+  var box=$('cerr');
+  box.innerHTML='';
+  box.appendChild(el('b',null,"error TS2339 · no compila"));
+  box.appendChild(el('div',null,"Property '"+method+"' does not exist on type 'Store<CarritoState>'."));
+  box.appendChild(el('div',null,'→ '+cap));
+  box.classList.add('on');
+  beep('bad');
+  if(errTimer) clearTimeout(errTimer);
+  errTimer=setTimeout(function(){ box.classList.remove('on'); },7000);
+}
+function paintTypes(){
+  var box=$('typeSurface'); box.innerHTML='';
+  var rows=[
+    {m:"get('items')",cap:null,run:function(){ labLog('get(items) → '+JSON.stringify(store.get('items')),'cy'); beep('soft'); }},
+    {m:"set('items', …)",cap:null,run:function(){ addItem(); }},
+    {m:"subscribe('items', fn)",cap:null,run:function(){
+      if(subOn){ labLog('ya hay una suscripción activa','cy'); return; }
+      subOn=true; store.subscribe(function(v){ labLog('subscribe → '+v.length+' ítem(s)','vio'); });
+      labLog('suscripción por key registrada','vio'); beep('soft');
+    }},
+    {m:'getSnapshot()',cap:null,run:function(){ labLog('getSnapshot() → '+JSON.stringify(store.snapshot())+'  (no incluye derivados)','cy'); beep('soft'); }},
+    {m:"get('total')",cap:'compute',hint:'Agregá compute al config.',run:function(){ labLog("get('total') → "+store.get('total')+'  ('+(cfg.kit==='create'?'unknown':'number')+')','cy'); beep('soft'); }},
+    {m:"get('envioGratis')",cap:'compute',hint:'Agregá compute al config.',run:function(){ labLog("get('envioGratis') → "+store.get('envioGratis'),'cy'); beep('soft'); }},
+    {m:"set('total', 999)",cap:'never',hint:'Los derivados no se setean: dejarían de ser fuente de verdad del cálculo.',run:null},
+    {m:"isValid('items')",cap:'validate',hint:'Agregá al menos una regla en validate.',run:function(){ labLog("isValid('items') → "+store.isValid('items'),'cy'); beep('soft'); }},
+    {m:'getValidationErrors()',cap:'validate',hint:'Agregá al menos una regla en validate.',run:function(){ labLog('getValidationErrors() → '+JSON.stringify(store.vErrors()),'cy'); beep('soft'); }},
+    {m:"getEqualitySuppressionCount('items')",cap:'equal',hint:'Agregá equal con un comparador por contenido.',run:function(){ labLog('suprimidos → '+store.sup('items'),'cy'); beep('soft'); }},
+    {m:'undo()',cap:'history',hint:'Agregá history: true — no casteés.',run:function(){ if(!store.undo()) labLog('undo() → nada que deshacer','warn'); }},
+    {m:'redo()',cap:'history',hint:'Agregá history: true — no casteés.',run:function(){ if(!store.redo()) labLog('redo() → nada que rehacer','warn'); }},
+    {m:'canUndo / canRedo',cap:'history',hint:'Agregá history: true.',run:function(){ labLog('canUndo='+store.canUndo()+' canRedo='+store.canRedo(),'cy'); beep('soft'); }},
+    {m:'getRejections()',cap:'trace',hint:'Agregá trace: true para registrar decisiones.',run:function(){ labLog('getRejections() → '+JSON.stringify(store.rejects()),'cy'); beep('soft'); }}
+  ];
+  rows=rows.filter(function(r){ return !(r.cap==='never' && !cfg.compute); });
+  rows.forEach(function(r){
+    var on = r.cap===null ? true : (r.cap==='never' ? false : !!cfg[r.cap]);
+    var b=el('button','mrow'+(on?'':' off'));
+    b.appendChild(el('span',null,r.m));
+    b.appendChild(el('span','cap2', r.cap===null?'base':(r.cap==='never'?'derivado':r.cap)));
+    b.addEventListener('click',function(){
+      if(!on){ compileErr(r.m,r.hint||'Capability no habilitada.'); return; }
+      r.run(); paintRuntime();
+    });
+    box.appendChild(b);
+  });
+}
+/* runtime */
+function paintRuntime(){
+  var items=store.get('items'), tb=$('cartRows');
+  tb.innerHTML='';
+  if(!items.length){
+    var tr=el('tr'), td=el('td','empty','carrito vacío · agregá un ítem'); td.colSpan=5; tr.appendChild(td); tb.appendChild(tr);
+  } else {
+    items.forEach(function(it,idx){
+      var tr=el('tr');
+      tr.appendChild(el('td',null,it.nombre));
+      tr.appendChild(el('td',null,money(it.precio)));
+      tr.appendChild(el('td',null,String(it.cantidad)));
+      tr.appendChild(el('td',null,money(it.precio*it.cantidad)));
+      var td=el('td'), x=el('button','x','×'); x.setAttribute('aria-label','Quitar '+it.nombre);
+      x.addEventListener('click',function(){ store.set('items',store.get('items').filter(function(_,k){ return k!==idx; })); paintRuntime(); });
+      td.appendChild(x); tr.appendChild(td); tb.appendChild(tr);
+    });
+  }
+  var hasC=cfg.compute;
+  $('dTotal').textContent=hasC?money(store.get('total')):'—';
+  $('dType').textContent=hasC?('→ '+(cfg.kit==='create'?'unknown (cast manual)':'number')):'compute deshabilitado';
+  var env=hasC?store.get('envioGratis'):false;
+  $('dEnv').textContent=hasC?String(env):'—';
+  $('dEnvBox').classList.toggle('yes',!!env);
+  $('dEnvTy').textContent=!hasC?'sin derivados':(cfg.trigger?'trigger: false → true · umbral '+money(cfg.umbral):'trigger deshabilitado');
+  $('cSup').textContent=cfg.equal?String(store.sup('items')):'n/d';
+  $('cRej').textContent=cfg.trace?String(store.rejects().length):'n/d';
+  $('cDec').textContent=cfg.trace?String(store.decs().length):'n/d';
+  $('cHist').textContent=cfg.history?store.hist():'n/d';
+  $('aUndo').disabled=!cfg.history||!store.canUndo();
+  $('aRedo').disabled=!cfg.history||!store.canRedo();
+  $('aDup').disabled=!items.length;
+  $('aUndo').title=cfg.history?'Deshace el último set aceptado':'history: false → undo() no existe en el tipo';
+  $('aRedo').title=cfg.history?'Rehace el último undo':'history: false → redo() no existe en el tipo';
+  $('aDup').title=cfg.equal?'equal suprime el set: mismo contenido, referencia nueva':'Sin equal, una referencia nueva recalcula aunque nada cambie';
+}
+function addItem(){
+  var p=PRODS[cfg.prod], items=store.get('items').slice(), found=false;
+  for(var i=0;i<items.length;i++) if(items[i].nombre===p.nombre){ items[i].cantidad+=cfg.qty; found=true; }
+  if(!found) items.push({nombre:p.nombre,precio:p.precio,cantidad:cfg.qty});
+  store.set('items',items); paintRuntime();
+}
+/* controles del lab */
+(function(){
+  var t=$('labKit');
+  [['create','createStore'],['define','defineStore'],['builder','SignalBuilder']].forEach(function(k){
+    var b=el('button',null,k[1]); b.setAttribute('data-k',k[0]);
+    b.addEventListener('click',function(){ cfg.kit=k[0]; rebuild(true); beep('soft'); labLog('vía cambiada → '+k[1]+' (store reconstruido con seed)','vio'); });
+    t.appendChild(b);
+  });
+  var sel=$('selProd');
+  PRODS.forEach(function(p,i){ var o=el('option',null,p.nombre+' · '+money(p.precio)); o.value=String(i); sel.appendChild(o); });
+  sel.value=String(cfg.prod);
+  function bindSw(id,key){
+    $(id).addEventListener('change',function(){
+      cfg[key]=this.checked;
+      if(key==='compute'&&!this.checked){ cfg.trigger=false; $('swTrigger').checked=false; }
+      syncDis(); rebuild(true); beep('soft');
+      labLog('config → '+key+': '+this.checked+' · store reconstruido','vio');
+    });
+  }
+  bindSw('swCompute','compute'); bindSw('swValidate','validate'); bindSw('swEqual','equal');
+  bindSw('swTrigger','trigger'); bindSw('swHistory','history'); bindSw('swTrace','trace');
+  $('selSev').addEventListener('change',function(){ cfg.severity=this.value; rebuild(true); beep('soft'); labLog('severity → '+this.value,'vio'); });
+  $('rngUmbral').addEventListener('input',function(){
+    cfg.umbral=parseInt(this.value,10); $('outUmbral').textContent=money(cfg.umbral);
+    rebuild(true); paintRuntime();
+  });
+  $('selProd').addEventListener('change',function(){ cfg.prod=parseInt(this.value,10); beep('soft'); });
+  function qty(v){ cfg.qty=Math.min(9,Math.max(1,v)); $('qVal').value=String(cfg.qty); }
+  $('qDec').addEventListener('click',function(){ qty(cfg.qty-1); beep('soft'); });
+  $('qInc').addEventListener('click',function(){ qty(cfg.qty+1); beep('soft'); });
+  $('qVal').addEventListener('change',function(){ qty(parseInt(this.value,10)||1); });
+  $('aAdd').addEventListener('click',addItem);
+  $('aBad').addEventListener('click',function(){
+    var items=store.get('items').slice();
+    var p=PRODS[cfg.prod];
+    items.push({nombre:p.nombre,precio:p.precio,cantidad:-1});
+    store.set('items',items); paintRuntime();
+  });
+  $('aDup').addEventListener('click',function(){
+    store.set('items',store.get('items').map(function(i){ return {nombre:i.nombre,precio:i.precio,cantidad:i.cantidad}; }));
+    paintRuntime();
+  });
+  $('aClear').addEventListener('click',function(){ store.set('items',[]); paintRuntime(); });
+  $('aUndo').addEventListener('click',function(){ store.undo(); paintRuntime(); });
+  $('aRedo').addEventListener('click',function(){ store.redo(); paintRuntime(); });
+  $('btnCopy').addEventListener('click',function(){ copyText(genCode(),this); });
+  $('btnDl').addEventListener('click',function(){
+    try{
+      var blob=new Blob([genCode()],{type:'text/plain;charset=utf-8'});
+      var url=URL.createObjectURL(blob), a=el('a');
+      a.href=url; a.download=cfg.kit==='builder'?'carrito.raw.ts':'carrito.ts';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); },1500);
+      toast('carrito.ts descargado','cy'); beep('ok');
+    }catch(e){ toast('Tu navegador bloqueó la descarga','bad'); }
+  });
+  $('btnReset').addEventListener('click',function(){
+    cfg.kit='define'; cfg.compute=true; cfg.validate=true; cfg.equal=false; cfg.trigger=true;
+    cfg.history=true; cfg.trace=true; cfg.severity='error'; cfg.umbral=5000; cfg.prod=2; cfg.qty=1;
+    syncInputs(); $('labLog').innerHTML=''; store=null; rebuild(false);
+    labLog('config reiniciada al preset del tutorial','cy'); beep('ok'); toast('Laboratorio reiniciado');
+  });
+  $('btnRandom').addEventListener('click',function(){
+    var kits=['create','define','builder'];
+    cfg.kit=kits[Math.floor(Math.random()*3)];
+    cfg.compute=Math.random()>.2; cfg.validate=Math.random()>.3; cfg.equal=Math.random()>.5;
+    cfg.trigger=cfg.compute&&Math.random()>.4; cfg.history=Math.random()>.3; cfg.trace=Math.random()>.3;
+    cfg.severity=Math.random()>.5?'error':'warning';
+    cfg.umbral=1000+500*Math.floor(Math.random()*22);
+    syncInputs(); rebuild(true); beep('trig'); toast('Configuración aleatoria aplicada','vio');
+    labLog('config aleatoria · mirá qué métodos desaparecieron del tipo','vio');
+  });
+  window.syncInputs=function(){
+    $('swCompute').checked=cfg.compute; $('swValidate').checked=cfg.validate; $('swEqual').checked=cfg.equal;
+    $('swTrigger').checked=cfg.trigger; $('swHistory').checked=cfg.history; $('swTrace').checked=cfg.trace;
+    $('selSev').value=cfg.severity; $('rngUmbral').value=String(cfg.umbral); $('outUmbral').textContent=money(cfg.umbral);
+    $('selProd').value=String(cfg.prod); $('qVal').value=String(cfg.qty);
+    syncDis();
+  };
+  window.syncDis=function(){
+    var tw=$('swTriggerWrap');
+    tw.classList.toggle('dis',!cfg.compute);
+    $('swTrigger').disabled=!cfg.compute;
+    $('selSev').disabled=!cfg.validate;
+    $('rngUmbral').disabled=!cfg.compute;
+  };
+  syncInputs(); rebuild(false);
+  labLog('store listo · defineStore<CarritoState, CarritoDerived>','cy');
+})();
+
+/* ---------- proyectos ---------- */
+var SVG_CORE='<svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de signal-core"><defs><linearGradient id="pc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1120"/><stop offset="1" stop-color="#151E30"/></linearGradient><linearGradient id="pc2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C8F542"/><stop offset=".5" stop-color="#38E1FF"/><stop offset="1" stop-color="#FF3D9A"/></linearGradient></defs><rect width="520" height="420" fill="url(#pc1)"/><g stroke="url(#pc2)" fill="none" stroke-width="1.4" opacity=".85"><path class="flow" d="M40 90 C 180 90, 200 210, 340 210"/><path class="flow" d="M40 210 L 340 210"/><path class="flow" d="M40 330 C 180 330, 200 210, 340 210"/><path class="flow" d="M340 210 C 430 210, 430 110, 490 110"/><path class="flow" d="M340 210 C 430 210, 430 310, 490 310"/></g><g fill="#0F1728" stroke="#2A3550"><rect x="300" y="150" width="80" height="120" rx="12"/></g><g fill="#C8F542"><circle cx="40" cy="90" r="6"/><circle cx="40" cy="210" r="6"/><circle cx="40" cy="330" r="6"/></g><g fill="#38E1FF"><circle cx="340" cy="210" r="9"/></g><g fill="#FF3D9A"><circle cx="490" cy="110" r="6"/><circle cx="490" cy="310" r="6"/></g><g font-family="JetBrains Mono, monospace" font-size="12" fill="#94A3BE"><text x="300" y="140">signal-core</text><text x="60" y="80">input</text><text x="60" y="200">evento</text><text x="60" y="320">sistema</text><text x="404" y="100">derive</text><text x="404" y="300">compensate</text></g><g opacity=".5" stroke="#1E2740"><path d="M0 60 H520 M0 120 H520 M0 180 H520 M0 240 H520 M0 300 H520 M0 360 H520"/></g></svg>';
+var PROJECTS=[
+ {n:'signal-core',badge:'Open source · MIT · en desarrollo',sub:'motor de estado reactivo · backend-first',
+  d:'Motor de estado para la capa intermedia del dominio: valida inputs, deriva valores consistentes, suprime cambios irrelevantes, reacciona a transiciones, deshace, explica cada rechazo y orquesta workflows multi-paso con compensación LIFO y recovery al arranque. Núcleo con Builder + CapabilityRegistry y tipos condicionales: si no pediste la capability, su método no existe.',
+  facts:['23 capabilities','5 tiers','1025 tests · 104 archivos','3 vías de API'],
+  tags:['TypeScript','Node.js','Builder Pattern','CapabilityRegistry','Conditional Types','Deno · Bun · Workers'],
+  links:[['Abrir el lab','#lab'],['Repositorio','https://github.com/CamiloAsere']],svg:SVG_CORE,cap:'signal-core / core'},
+ {n:'RECONST Web',badge:'Tesis defendida · 2026',sub:'gestión · cooperativa de construcción',
+  d:'Aplicación web full-stack con cinco roles diferenciados que digitaliza la gestión de servicios y la venta de productos. Análisis de patrones de demanda con el algoritmo Apriori y generación automática de reportes PDF, con Clean Architecture, SOLID y patrones GoF/GRASP en backend y frontend.',
+  facts:['5 roles de usuario','Apriori','reportes PDF automáticos'],
+  tags:['TypeScript','Node.js','Express','Prisma','PostgreSQL','React','TanStack Query','Zustand','Tailwind CSS'],
+  links:[['Ver código','https://github.com/CamiloAsere']],img:'https://image.qwenlm.ai/public_source/9fa3771c-cae2-4bb1-b75e-1c8dd4f4fa77/1f46a32da-ee86-499d-a22d-bf910b5d04d6.png',cap:'reconst-web / dashboard'},
+ {n:'COMPꟼ',badge:'Producción',sub:'bot filtrador de mensajes · Telegram',
+  d:'Bot con Clean Architecture por capas, principios SOLID y GRASP, y modelo de suscripción por usuario. Requisitos formales documentados siguiendo el estándar IEEE 830 (SRS).',
+  facts:['IEEE 830 SRS','suscripción por usuario'],
+  tags:['TypeScript','Telegraf v4','PostgreSQL','Prisma'],
+  links:[['Ver código','https://github.com/CamiloAsere']],img:'https://image.qwenlm.ai/public_source/9fa3771c-cae2-4bb1-b75e-1c8dd4f4fa77/184147908-9f8c-47d4-b64e-a8d2c37900ce.png',cap:'compq / filter-engine'},
+ {n:'POS Multi-Sucursal',badge:'Escritorio',sub:'punto de venta · PyQt6',
+  d:'Sistema de punto de venta para múltiples sucursales con navegación basada en roles e interfaz dibujada a medida con QPainter. Construido y rediseñado para operar en entornos reales de venta.',
+  facts:['multi-sucursal','UI propia con QPainter'],
+  tags:['Python','PyQt6','QPainter'],
+  links:[['Ver código','https://github.com/CamiloAsere']],img:'https://image.qwenlm.ai/public_source/9fa3771c-cae2-4bb1-b75e-1c8dd4f4fa77/185929fae-53ba-43e8-8cef-b23ab5045594.png',cap:'pos / multi-branch'},
+ {n:'IA & Data Mining',badge:'Académico',sub:'algoritmos desde cero',
+  d:'Implementación de algoritmos de inteligencia artificial y minería de datos desde cero, sin librerías de alto nivel: árboles de decisión, clustering y redes neuronales, aplicando los conceptos de la carrera.',
+  facts:['sin librerías de alto nivel','TypeScript'],
+  tags:['TypeScript','Algoritmos','Data Mining'],
+  links:[['Ver código','https://github.com/CamiloAsere']],img:'https://image.qwenlm.ai/public_source/9fa3771c-cae2-4bb1-b75e-1c8dd4f4fa77/121f79e78-b51f-4c47-9d9d-461973900fa3.png',cap:'ai / from-scratch'}
+];
+(function(){
+  var box=$('pstack');
+  PROJECTS.forEach(function(p,i){
+    var c=el('article','pcard'); c.style.setProperty('--i',String(i));
+    var b=el('div','pbody');
+    b.appendChild(el('span','pnum','0'+(i+1)));
+    b.appendChild(el('span','pbadge',p.badge));
+    b.appendChild(el('h3',null,p.n));
+    b.appendChild(el('p','psub',p.sub));
+    b.appendChild(el('p','pdesc',p.d));
+    var f=el('div','pfacts'); p.facts.forEach(function(x){ f.appendChild(el('span',null,x)); }); b.appendChild(f);
+    var tg=el('div','ptags'); p.tags.forEach(function(x){ tg.appendChild(el('span','ptag',x)); }); b.appendChild(tg);
+    var lk=el('div','plinks');
+    p.links.forEach(function(l){
+      var a=el('a','plink'); a.href=l[1];
+      if(l[1].indexOf('http')===0){ a.target='_blank'; a.rel='noopener'; }
+      a.appendChild(document.createTextNode(l[0]+' ')); a.appendChild(el('i',null,'→'));
+      lk.appendChild(a);
+    });
+    b.appendChild(lk); c.appendChild(b);
+    var fig=el('figure','pmedia');
+    if(p.svg){ fig.innerHTML=p.svg; }
+    else {
+      var im=el('img'); im.src=p.img; im.alt='Vista del proyecto '+p.n; im.loading='lazy';
+      im.addEventListener('error',function(){ fig.classList.add('fb'); });
+      fig.appendChild(im);
+      fig.appendChild(el('div','imgfb',p.n.slice(0,2).toUpperCase()));
+    }
+    fig.appendChild(el('figcaption',null,p.cap));
+    c.appendChild(fig); box.appendChild(c);
+  });
+  pcards=Array.prototype.slice.call(document.querySelectorAll('.pcard'));
+  var av=$('avatar');
+  av.addEventListener('error',function(){ av.style.display='none'; av.parentNode.style.background='repeating-linear-gradient(45deg,#0E1524 0 12px,#111A2C 12px 24px)'; av.parentNode.style.minHeight='260px'; });
+})();
+
+/* ---------- trayectoria ---------- */
+(function(){
+  var TL2=[
+    {dt:'JULIO 2026',h:'Graduación · Ingeniero Informático',sb:'Universidad de Matanzas · Cuba',p:'Título obtenido en julio de 2026. Fin de la etapa de estudiante: hoy trabajo como ingeniero, diseñando y manteniendo sistemas completos.'},
+    {dt:'2026 — HOY',h:'Mudanza a Montevideo',sb:'Montevideo, Uruguay · GMT-3',p:'Cambio de base: de Matanzas a Montevideo. Trabajo en remoto con la misma disciplina de siempre y con un huso horario más cómodo para equipos de la región.'},
+    {dt:'2026 — HOY',h:'signal-core · autor',sb:'librería open source · MIT · antes LATTICE',p:'De librería de estado a motor backend-first: 23 capabilities en 5 tiers, tres vías de API, tipos condicionales y workflows compensables con recovery. 1025 tests en 104 archivos.'},
+    {dt:'2025 — 2026',h:'Tesis · RECONST Web',sb:'aplicación de gestión por roles',p:'Digitalización de servicios y ventas de una cooperativa de construcción: cinco roles, Apriori para patrones de demanda y reportes PDF automáticos.'},
+    {dt:'2021 — 2026',h:'Ingeniería Informática',sb:'formación · Universidad de Matanzas',p:'Ingeniería de software, bases de datos, IA y minería de datos, con énfasis en arquitectura limpia y patrones de diseño.'}
+  ];
+  var box=$('tline');
+  TL2.forEach(function(t,i){
+    var d=el('div','tli'); d.setAttribute('data-rv',''); d.style.setProperty('--d',(i*.07)+'s');
+    d.appendChild(el('span','dt',t.dt));
+    d.appendChild(el('h3',null,t.h));
+    d.appendChild(el('p','sb',t.sb));
+    d.appendChild(el('p',null,t.p));
+    box.appendChild(d);
+  });
+})();
+
+observeRv(); observeSc(); onScroll();
+})();
+</script>
+</body>
+</html>
