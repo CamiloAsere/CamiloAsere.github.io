@@ -448,12 +448,12 @@ html{scroll-behavior:auto}
     <nav class="nlinks" aria-label="Principal">
       <a href="#sobre" data-n="sobre"><i>01</i>Sobre mí</a>
       <a href="#signal" data-n="signal"><i>02</i>signal-core</a>
-      <a href="#lab" data-n="lab"><i>03</i>Lab</a>
+      <a href="#lab" data-n="lab"><i>03</i>Demo</a>
       <a href="#proyectos" data-n="proyectos"><i>04</i>Proyectos</a>
       <a href="#trayectoria" data-n="trayectoria"><i>05</i>Trayectoria</a>
     </nav>
     <div class="navright">
-      <button id="snd" aria-pressed="true" title="Silenciar los sonidos del laboratorio"><span class="bars"><b></b><b></b><b></b></span><span id="sndTxt">SONIDO ON</span></button>
+      <button id="snd" aria-pressed="true" title="Silenciar los sonidos de la demo"><span class="bars"><b></b><b></b><b></b></span><span id="sndTxt">SONIDO ON</span></button>
       <a class="ncta" href="#contacto">Contacto</a>
       <button id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
     </div>
@@ -462,7 +462,7 @@ html{scroll-behavior:auto}
 <div id="menu">
   <a href="#sobre"><i>01</i>Sobre mí</a>
   <a href="#signal"><i>02</i>signal-core</a>
-  <a href="#lab"><i>03</i>Lab</a>
+  <a href="#lab"><i>03</i>Demo</a>
   <a href="#proyectos"><i>04</i>Proyectos</a>
   <a href="#trayectoria"><i>05</i>Trayectoria</a>
   <a href="#contacto"><i>06</i>Contacto</a>
@@ -477,14 +477,14 @@ html{scroll-behavior:auto}
       <p class="role">Ingeniero Informático · Desarrollador <em>Full-Stack</em></p>
       <p class="grad">◆ Graduado en julio de 2026 · Universidad de Matanzas</p>
       <p class="grad mv">◆ Base actual: Montevideo, Uruguay</p>
-      <p class="hdesc">Diseño sistemas completos y escribo las herramientas que los sostienen. Autor de <strong>signal-core</strong>, un motor de estado reactivo backend-first con 23 capabilities, tipos condicionales y workflows compensables.</p>
+      <p class="hdesc">Ingeniero informático recién graduado, buscando mi primer trabajo como desarrollador. Hago aplicaciones web con TypeScript y PostgreSQL y desarrollo <strong>signal-core</strong>, una librería propia de estado reactivo para backend.</p>
       <div class="hcta">
-        <a class="btn s mag" href="#lab">Abrir el laboratorio ↓</a>
+        <a class="btn s mag" href="#lab">Ver la demo ↓</a>
         <a class="btn g mag" href="https://github.com/CamiloAsere" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       <div class="hstats">
         <div><b>23</b><span>capabilities</span></div>
-        <div><b>1025</b><span>tests · 104 archivos</span></div>
+        <div><b>1915</b><span>tests · 154 archivos</span></div>
         <div><b>5</b><span>tiers</span></div>
         <div><b>3</b><span>vías de API</span></div>
       </div>
@@ -522,19 +522,19 @@ mQhesMUjItNf3tIk4EYRyimVtZp+u/r+iX9nKHiuNP0ZSbljvmolIS2CBWaaQ6WxDvNnuJVfwcXejN80
         </div>
       </div>
       <div class="about">
-        <p data-rv>Soy <strong>Camilo Alejandro Martínez Pujol</strong>, ingeniero informático graduado de la <strong>Universidad de Matanzas en julio de 2026</strong> y <strong>radicado en Montevideo, Uruguay</strong>. Ya no soy estudiante: hoy diseño, construyo y mantengo software de punta a punta, del esquema de datos al último pixel de la interfaz.</p>
-        <p data-rv style="--d:.08s">Mi trabajo más profundo es <span class="hl">signal-core</span> (antes LATTICE): un motor de estado para la capa intermedia del dominio en el backend. Captura lo que vive entre un input y la acción que lo persiste, y aplica por configuración declarativa las garantías del dominio: rechazar entradas inválidas, derivar valores consistentes, suprimir cambios irrelevantes, reaccionar a transiciones, deshacer, explicar y compensar.</p>
-        <p data-rv style="--d:.16s">La regla que lo gobierna todo: <span class="hl">si no pediste una capability, su método no existe en el tipo</span>. El error de "faltó habilitar algo" lo encuentra el compilador, no un usuario en producción. Esa misma idea aplica cómo trabajo en cualquier proyecto.</p>
+        <p data-rv>Soy <strong>Camilo Alejandro Martínez Pujol</strong>, ingeniero informático graduado de la <strong>Universidad de Matanzas en julio de 2026</strong> y <strong>radicado en Montevideo, Uruguay</strong>. Busco mi primer trabajo como desarrollador. No tengo experiencia laboral formal; lo que tengo son proyectos completos, del esquema de datos a la interfaz, que podés revisar en GitHub.</p>
+        <p data-rv style="--d:.08s">Mi proyecto más grande es <span class="hl">signal-core</span> (antes LATTICE), una librería de estado para la capa intermedia del dominio en el backend: lo que ocurre entre un input y la acción que lo persiste. Por configuración declarativa valida entradas, deriva valores, ignora cambios irrelevantes, reacciona a transiciones, deshace y compensa.</p>
+        <p data-rv style="--d:.16s">La idea central: <span class="hl">si no activás una capability, su método no existe en el tipo</span>, así que ese error lo detecta el compilador y no un usuario. Intento trabajar así en todos mis proyectos: que el compilador y los tests encuentren los errores antes.</p>
         <div class="prins" data-rv style="--d:.2s">
           <div class="prin"><i>// 01</i><b>Clean Architecture</b><span>El dominio manda; el resto depende de él.</span></div>
           <div class="prin"><i>// 02</i><b>SOLID</b><span>Responsabilidad única y contratos claros.</span></div>
           <div class="prin"><i>// 03</i><b>GRASP</b><span>Cada comportamiento asignado con justificación.</span></div>
           <div class="prin"><i>// 04</i><b>GoF</b><span>Builder + Registry como núcleo de signal-core.</span></div>
-          <div class="prin"><i>// 05</i><b>Paridad</b><span>Un store que proyecta un cálculo no puede mentir: se testea contra el dominio.</span></div>
+          <div class="prin"><i>// 05</i><b>Paridad</b><span>Todo store que replica un cálculo se testea contra el dominio.</span></div>
         </div>
         <div class="stats" data-rv style="--d:.24s">
           <div class="stat"><b>23</b><span>capabilities</span></div>
-          <div class="stat"><b>1025</b><span>tests verdes</span></div>
+          <div class="stat"><b>1915</b><span>tests verdes</span></div>
           <div class="stat"><b>5</b><span>roles · RECONST</span></div>
           <div class="stat"><b>2026</b><span>graduación</span></div>
         </div>
@@ -548,11 +548,11 @@ mQhesMUjItNf3tIk4EYRyimVtZp+u/r+iX9nKHiuNP0ZSbljvmolIS2CBWaaQ6WxDvNnuJVfwcXejN80
     <div class="shead" data-rv><span class="ix">02/</span><h2><span data-sc>SIGNAL-CORE</span></h2><div class="ln"></div></div>
     <div class="sintro">
       <div data-rv>
-        <p class="pkg">pnpm add @mi-org/signal-core</p>
+        <p class="pkg">@mi-org/signal-core · aún sin publicar en npm</p>
         <h3>Un motor de estado para la <b>capa intermedia del dominio</b>, no otro store de frontend.</h3>
         <p class="lead">Agnóstico de runtime y de framework HTTP: el mismo store corre en Node, Deno, Bun, Lambda, Workers o un test unitario sin cambiar una línea. Los bindings de React, Vue y DOM vanilla son opcionales y viven en el último tier. El frontend es un consumidor más, no el centro.</p>
         <div class="hcta" style="margin-top:22px">
-          <a class="btn s mag" href="#lab">Probar el contrato ↓</a>
+          <a class="btn s mag" href="#lab">Ver la demo ↓</a>
           <a class="btn g mag" href="https://github.com/CamiloAsere" target="_blank" rel="noopener">Repositorio ↗</a>
         </div>
       </div>
@@ -636,13 +636,13 @@ mQhesMUjItNf3tIk4EYRyimVtZp+u/r+iX9nKHiuNP0ZSbljvmolIS2CBWaaQ6WxDvNnuJVfwcXejN80
         <div class="bars" id="tierBars"></div>
         <div class="tnote">
           <b>tier 5 · adaptadores</b><br>Bindings opcionales de presentación: React, Vue y DOM vanilla. Viven en <span style="color:var(--cyan)">infrastructure/bindings/*</span> y no forman parte del núcleo: el motor no depende de ninguno.<br><br>
-          <b>1025 tests · 104 archivos</b><br>Incluye dos suites de paridad que comparan los stores de factura contra <span style="color:var(--cyan)">Factura.calcular()</span> con las mismas fixtures. Si el dominio cambia la fórmula y el store no, el test rompe.
+          <b>1915 tests · 154 archivos</b><br>Incluye dos suites de paridad que comparan los stores de factura contra <span style="color:var(--cyan)">Factura.calcular()</span> con las mismas fixtures. Si el dominio cambia la fórmula y el store no, el test rompe.
         </div>
       </div>
     </div>
 
     <div class="block">
-      <p class="subhead">Caso canónico · medical-forms (producción)</p>
+      <p class="subhead">Caso de uso · medical-forms (en desarrollo)</p>
       <div class="case">
         <div>
           <table class="ctable">
@@ -656,7 +656,7 @@ mQhesMUjItNf3tIk4EYRyimVtZp+u/r+iX9nKHiuNP0ZSbljvmolIS2CBWaaQ6WxDvNnuJVfwcXejN80
           <p class="note">El "por qué" se documenta, el "cómo" se estandariza: todo store crudo lleva un comentario de una línea explicando qué capability del kit le faltó.</p>
         </div>
         <div class="panel" style="background:linear-gradient(160deg,#0C1424,#101A2C)">
-          <h4 style="color:var(--cyan)">Paridad verificada</h4>
+          <h4 style="color:var(--cyan)">Tests de paridad</h4>
           <svg viewBox="0 0 420 200" style="width:100%;height:auto" role="img" aria-label="Gráfico de paridad entre dominio y stores">
             <g font-family="JetBrains Mono, monospace" font-size="10">
               <line x1="40" y1="170" x2="400" y2="170" stroke="#2A3550"/>
@@ -665,7 +665,7 @@ mQhesMUjItNf3tIk4EYRyimVtZp+u/r+iX9nKHiuNP0ZSbljvmolIS2CBWaaQ6WxDvNnuJVfwcXejN80
               <text x="40" y="190" fill="#5D6B85">6 fixtures · dominio vs kit vs RAW · diferencias = 0</text>
             </g>
           </svg>
-          <p style="color:var(--mut);font-size:13px;margin-top:10px">Cada barra es una fixture: las tres series coinciden exactamente. Ese es el contrato de la librería: <strong style="color:var(--lime)">proyectar sin mentir</strong>.</p>
+          <p style="color:var(--mut);font-size:13px;margin-top:10px">Cada barra es una fixture: las tres series coinciden. La idea es que el store y el dominio den siempre <strong style="color:var(--lime)">el mismo resultado</strong>.</p>
         </div>
       </div>
     </div>
@@ -697,8 +697,8 @@ mQhesMUjItNf3tIk4EYRyimVtZp+u/r+iX9nKHiuNP0ZSbljvmolIS2CBWaaQ6WxDvNnuJVfwcXejN80
 
 <section class="sec" id="lab">
   <div class="wrap">
-    <div class="shead" data-rv><span class="ix">03/</span><h2><span data-sc>LABORATORIO</span></h2><div class="ln"></div></div>
-    <p class="lead" data-rv style="margin-bottom:26px">Un carrito real corriendo con el contrato de signal-core. Mové los controles: el código, la superficie de tipos y el comportamiento cambian en el momento. Apagá <span class="mono" style="color:var(--lime)">history</span> y <span class="mono" style="color:var(--red)">undo()</span> deja de compilar; apagá <span class="mono" style="color:var(--lime)">validate</span> y el ítem inválido entra.</p>
+    <div class="shead" data-rv><span class="ix">03/</span><h2><span data-sc>DEMO</span></h2><div class="ln"></div></div>
+    <p class="lead" data-rv style="margin-bottom:26px">Un carrito que corre con signal-core. Mové los controles: el código, la superficie de tipos y el comportamiento cambian en el momento. Apagá <span class="mono" style="color:var(--lime)">history</span> y <span class="mono" style="color:var(--red)">undo()</span> deja de compilar; apagá <span class="mono" style="color:var(--lime)">validate</span> y el ítem inválido entra.</p>
     <div class="lab">
       <aside class="rail">
         <h4><span>Panel de control</span><span style="color:var(--dim)">vivo</span></h4>
@@ -790,7 +790,7 @@ mQhesMUjItNf3tIk4EYRyimVtZp+u/r+iX9nKHiuNP0ZSbljvmolIS2CBWaaQ6WxDvNnuJVfwcXejN80
           <div class="lang"><h4>Inglés <span class="lb">Certificado</span></h4><p>Nivel básico certificado por el título universitario · lectura técnica fluida de documentación, papers y código.</p></div>
         </div>
         <div class="tnote" data-rv style="--d:.12s;margin-top:16px;border-color:rgba(255,176,32,.35)">
-          <b>$</b> echo "la documentación también es código" → requisitos con <b>IEEE 830</b>, plantillas de proyección por dominio y tests de paridad que impiden que un store mienta.
+          <b>$</b> requisitos documentados con <b>IEEE 830</b> y tests de paridad contra el dominio.
         </div>
       </div>
     </div>
@@ -800,7 +800,7 @@ mQhesMUjItNf3tIk4EYRyimVtZp+u/r+iX9nKHiuNP0ZSbljvmolIS2CBWaaQ6WxDvNnuJVfwcXejN80
 <section class="sec" id="contacto">
   <div class="wrap">
     <div class="shead" data-rv><span class="ix">06/</span><h2><span data-sc>CONTACTO</span></h2><div class="ln"></div></div>
-    <h3 class="bigcta" data-rv><span data-sc>¿CONSTRUIMOS</span><br><span class="out" data-sc>ALGO JUNTOS?</span></h3>
+    <h3 class="bigcta" data-rv><span data-sc>¿HABLAMOS</span><br><span class="out" data-sc>DE TRABAJO?</span></h3>
     <div class="crows" data-rv>
       <div class="crow"><span class="ck">Email</span><span class="cv a">camilo9mz5@gmail.com</span><button class="mini" data-copy="camilo9mz5@gmail.com">Copiar</button></div>
       <a class="crow" href="https://github.com/CamiloAsere" target="_blank" rel="noopener"><span class="ck">GitHub</span><span class="cv">github.com/CamiloAsere</span><span class="arr">↗</span></a>
@@ -814,7 +814,7 @@ mQhesMUjItNf3tIk4EYRyimVtZp+u/r+iX9nKHiuNP0ZSbljvmolIS2CBWaaQ6WxDvNnuJVfwcXejN80
 <footer>
   <div class="wrap foot">
     <span>© 2026 <b>Camilo Alejandro Martínez Pujol</b> · Ingeniero Informático</span>
-    <span>signal-core · <b>MIT</b> · hecho a mano en Montevideo</span>
+    <span>signal-core · <b>MIT</b> · hecho en Montevideo</span>
     <a href="#inicio">volver arriba ↑</a>
   </div>
 </footer>
@@ -989,9 +989,9 @@ var TL=[
   ['o','Montevideo, Uruguay · GMT-3 · antes: Matanzas, Cuba'],
   ['c','pnpm ls @mi-org/signal-core'],
   ['o','@mi-org/signal-core · 23 capabilities · 5 tiers'],
-  ['k','✓ 1025 tests en 104 archivos · MIT'],
+  ['k','✓ 1915 tests en 154 archivos · MIT'],
   ['c','./estado.sh'],
-  ['k','✓ disponible para nuevos retos']
+  ['k','✓ buscando primer empleo como desarrollador']
 ];
 function term(){
   var box=$('term'), i=0;
@@ -1685,12 +1685,18 @@ function addItem(){
 
 /* ---------- proyectos ---------- */
 var SVG_CORE='<svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de signal-core"><defs><linearGradient id="pc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1120"/><stop offset="1" stop-color="#151E30"/></linearGradient><linearGradient id="pc2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C8F542"/><stop offset=".5" stop-color="#38E1FF"/><stop offset="1" stop-color="#FF3D9A"/></linearGradient></defs><rect width="520" height="420" fill="url(#pc1)"/><g stroke="url(#pc2)" fill="none" stroke-width="1.4" opacity=".85"><path class="flow" d="M40 90 C 180 90, 200 210, 340 210"/><path class="flow" d="M40 210 L 340 210"/><path class="flow" d="M40 330 C 180 330, 200 210, 340 210"/><path class="flow" d="M340 210 C 430 210, 430 110, 490 110"/><path class="flow" d="M340 210 C 430 210, 430 310, 490 310"/></g><g fill="#0F1728" stroke="#2A3550"><rect x="300" y="150" width="80" height="120" rx="12"/></g><g fill="#C8F542"><circle cx="40" cy="90" r="6"/><circle cx="40" cy="210" r="6"/><circle cx="40" cy="330" r="6"/></g><g fill="#38E1FF"><circle cx="340" cy="210" r="9"/></g><g fill="#FF3D9A"><circle cx="490" cy="110" r="6"/><circle cx="490" cy="310" r="6"/></g><g font-family="JetBrains Mono, monospace" font-size="12" fill="#94A3BE"><text x="300" y="140">signal-core</text><text x="60" y="80">input</text><text x="60" y="200">evento</text><text x="60" y="320">sistema</text><text x="404" y="100">derive</text><text x="404" y="300">compensate</text></g><g opacity=".5" stroke="#1E2740"><path d="M0 60 H520 M0 120 H520 M0 180 H520 M0 240 H520 M0 300 H520 M0 360 H520"/></g></svg>';
+var SVG_MED='<svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Capas del backend medical-forms"><g font-family="JetBrains Mono, monospace" font-size="13"><rect x="90" y="60" width="340" height="52" rx="10" fill="#0F1728" stroke="#38E1FF" stroke-opacity=".5"/><text x="116" y="92" fill="#38E1FF">HTTP · Express · JWT · roles</text><rect x="90" y="132" width="340" height="52" rx="10" fill="#0F1728" stroke="#C8F542" stroke-opacity=".5"/><text x="116" y="164" fill="#C8F542">casos de uso</text><rect x="90" y="204" width="340" height="52" rx="10" fill="#0F1728" stroke="#8B7CFF" stroke-opacity=".5"/><text x="116" y="236" fill="#8B7CFF">dominio · signal-core</text><rect x="90" y="276" width="340" height="52" rx="10" fill="#0F1728" stroke="#3DDC97" stroke-opacity=".5"/><text x="116" y="308" fill="#3DDC97">PostgreSQL · pg_trgm · GIN</text></g></svg>';
 var PROJECTS=[
  {n:'signal-core',badge:'Open source · MIT · en desarrollo',sub:'motor de estado reactivo · backend-first',
   d:'Motor de estado para la capa intermedia del dominio: valida inputs, deriva valores consistentes, suprime cambios irrelevantes, reacciona a transiciones, deshace, explica cada rechazo y orquesta workflows multi-paso con compensación LIFO y recovery al arranque. Núcleo con Builder + CapabilityRegistry y tipos condicionales: si no pediste la capability, su método no existe.',
-  facts:['23 capabilities','5 tiers','1025 tests · 104 archivos','3 vías de API'],
+  facts:['23 capabilities','5 tiers','1915 tests · 154 archivos','3 vías de API'],
   tags:['TypeScript','Node.js','Builder Pattern','CapabilityRegistry','Conditional Types','Deno · Bun · Workers'],
   links:[['Abrir el lab','#lab'],['Repositorio','https://github.com/CamiloAsere']],svg:SVG_CORE,cap:'signal-core / core'},
+ {n:'Medical Forms · backend',badge:'En desarrollo',sub:'API REST · formularios médicos',
+  d:'API REST con Clean Architecture, autenticación JWT y roles (ADMIN/MÉDICO) sobre PostgreSQL. Deduplicación de pacientes por similitud de nombres con pg_trgm y unaccent e índice GIN, con pruebas de integración contra PostgreSQL real. Detecté una fuga de datos sensibles en la tabla de auditoría y apliqué una mitigación por lista blanca. Diseñé un módulo de autorización dinámica (denegar por defecto) que aún no está implementado.',
+  facts:['≈4,5 ms vs ≈150 ms (50 000 filas sintéticas)','+790 tests'],
+  tags:['TypeScript','Node.js','Express','PostgreSQL','JWT','Clean Architecture'],
+  links:[['Ver código','https://github.com/CamiloAsere']],svg:SVG_MED,cap:'medical-forms / backend'},
  {n:'RECONST Web',badge:'Tesis defendida · 2026',sub:'gestión · cooperativa de construcción',
   d:'Aplicación web full-stack con cinco roles diferenciados que digitaliza la gestión de servicios y la venta de productos. Análisis de patrones de demanda con el algoritmo Apriori y generación automática de reportes PDF, con Clean Architecture, SOLID y patrones GoF/GRASP en backend y frontend.',
   facts:['5 roles de usuario','Apriori','reportes PDF automáticos'],
@@ -1702,12 +1708,12 @@ var PROJECTS=[
   tags:['TypeScript','Telegraf v4','PostgreSQL','Prisma'],
   links:[['Ver código','https://github.com/CamiloAsere']],img:'https://image.qwenlm.ai/public_source/9fa3771c-cae2-4bb1-b75e-1c8dd4f4fa77/184147908-9f8c-47d4-b64e-a8d2c37900ce.png',cap:'compq / filter-engine'},
  {n:'POS Multi-Sucursal',badge:'Escritorio',sub:'punto de venta · PyQt6',
-  d:'Sistema de punto de venta para múltiples sucursales con navegación basada en roles e interfaz dibujada a medida con QPainter. Construido y rediseñado para operar en entornos reales de venta.',
+  d:'Sistema de punto de venta para múltiples sucursales con navegación basada en roles e interfaz dibujada a medida con QPainter.',
   facts:['multi-sucursal','UI propia con QPainter'],
   tags:['Python','PyQt6','QPainter'],
   links:[['Ver código','https://github.com/CamiloAsere']],img:'https://image.qwenlm.ai/public_source/9fa3771c-cae2-4bb1-b75e-1c8dd4f4fa77/185929fae-53ba-43e8-8cef-b23ab5045594.png',cap:'pos / multi-branch'},
  {n:'IA & Data Mining',badge:'Académico',sub:'algoritmos desde cero',
-  d:'Implementación de algoritmos de inteligencia artificial y minería de datos desde cero, sin librerías de alto nivel: árboles de decisión, clustering y redes neuronales, aplicando los conceptos de la carrera.',
+  d:'Implementación de algoritmos de inteligencia artificial y minería de datos desde cero, sin librerías de alto nivel, aplicando lo visto en la carrera.',
   facts:['sin librerías de alto nivel','TypeScript'],
   tags:['TypeScript','Algoritmos','Data Mining'],
   links:[['Ver código','https://github.com/CamiloAsere']],img:'https://image.qwenlm.ai/public_source/9fa3771c-cae2-4bb1-b75e-1c8dd4f4fa77/121f79e78-b51f-4c47-9d9d-461973900fa3.png',cap:'ai / from-scratch'}
@@ -1751,11 +1757,11 @@ var PROJECTS=[
 /* ---------- trayectoria ---------- */
 (function(){
   var TL2=[
-    {dt:'JULIO 2026',h:'Graduación · Ingeniero Informático',sb:'Universidad de Matanzas · Cuba',p:'Título obtenido en julio de 2026. Fin de la etapa de estudiante: hoy trabajo como ingeniero, diseñando y manteniendo sistemas completos.'},
-    {dt:'2026 — HOY',h:'Mudanza a Montevideo',sb:'Montevideo, Uruguay · GMT-3',p:'Cambio de base: de Matanzas a Montevideo. Trabajo en remoto con la misma disciplina de siempre y con un huso horario más cómodo para equipos de la región.'},
-    {dt:'2026 — HOY',h:'signal-core · autor',sb:'librería open source · MIT · antes LATTICE',p:'De librería de estado a motor backend-first: 23 capabilities en 5 tiers, tres vías de API, tipos condicionales y workflows compensables con recovery. 1025 tests en 104 archivos.'},
+    {dt:'JULIO 2026',h:'Graduación · Ingeniero Informático',sb:'Universidad de Matanzas · Cuba',p:'Título de Ingeniero Informático obtenido en julio de 2026.'},
+    {dt:'2026 — HOY',h:'Mudanza a Montevideo',sb:'Montevideo, Uruguay · GMT-3',p:'Cambio de base de Matanzas a Montevideo. Busco mi primer empleo como desarrollador.'},
+    {dt:'2026 — HOY',h:'signal-core · autor',sb:'librería open source · MIT · antes LATTICE',p:'De librería de estado a motor backend-first: 23 capabilities en 5 tiers, tres vías de API, tipos condicionales y workflows compensables con recovery. 1915 tests en 154 archivos.'},
     {dt:'2025 — 2026',h:'Tesis · RECONST Web',sb:'aplicación de gestión por roles',p:'Digitalización de servicios y ventas de una cooperativa de construcción: cinco roles, Apriori para patrones de demanda y reportes PDF automáticos.'},
-    {dt:'2021 — 2026',h:'Ingeniería Informática',sb:'formación · Universidad de Matanzas',p:'Ingeniería de software, bases de datos, IA y minería de datos, con énfasis en arquitectura limpia y patrones de diseño.'}
+    {dt:'2021 — 2026',h:'Ingeniería Informática',sb:'formación · Universidad de Matanzas',p:'Ingeniería de software, bases de datos, IA y minería de datos, con énfasis en arquitectura limpia y patrones de diseño. Índice académico 4.04/5.'}
   ];
   var box=$('tline');
   TL2.forEach(function(t,i){
